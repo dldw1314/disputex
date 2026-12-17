@@ -2,7 +2,8 @@ import {createClient,isSuccessful} from 'genlayer-js';
 import {studionet} from 'genlayer-js/chains';
 import {assertStudioSigner,switchToStudio,walletAddress} from './wallet.mjs';
 const $=id=>document.getElementById(id);
-const {address,cases=[]}=await (await fetch('./network.json',{cache:'no-store'})).json();
+import config from '../dist/network.json';
+const {address,cases=[]}=config;
 const client=createClient({chain:studionet});
 const providers=new Map();
 let provider,user,busy=false,deal,key=location.hash.slice(1);
@@ -269,3 +270,4 @@ for(const [i,item] of cases.entries()){
 $('demo').onclick=()=>$('cases').scrollIntoView({behavior:'smooth'});
 if(location.search==='?view=cases')$('cases').scrollIntoView();
 if(key)guard(()=>open(key));
+for(const id of ['demo','new','wallet','lookupId','openDeal'])$(id).disabled=false;

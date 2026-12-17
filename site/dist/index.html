@@ -1,15 +1,15 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DisputeX · Text escrow</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=3"><script type="module" src="app.js?v=3"></script>
-<header><a href="./"><img src="mark.svg" width="37" alt="">DisputeX</a><small>● StudioNet</small><button id="wallet">Connect wallet</button></header>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DisputeX · Text escrow</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=4"><script type="module" src="app.js?v=4"></script>
+<header><a href="./"><img src="mark.svg" width="37" alt="">DisputeX</a><small>● StudioNet</small><button disabled id="wallet">Connect wallet</button></header>
 <main>
 <div id="home">
 <section class="hero"><div><label>GENLAYER &nbsp; / &nbsp; WRITING ESCROW</label>
 <h1>Agree on the work.<br><i>Protect the payment.</i></h1>
 <p>Hold test GEN in escrow for a writing job. If you disagree, GenLayer validators review the submitted text and split the payment by requirement.</p>
-<button class="primary" id="new">＋ Create deal</button> <button id="demo">Demo Center ↓</button><div class="hint">Text only · No files or links reviewed · No platform fee</div></div>
+<button class="primary" disabled id="new">＋ Create deal</button> <button disabled id="demo">Demo Center ↓</button><div class="hint">Text only · No files or links reviewed · No platform fee</div></div>
 <aside><label>HOW IT WORKS</label><h3>01　Agree & fund</h3>The seller accepts. The buyer locks test GEN.<h3>02　Deliver & review</h3>The buyer has 48 hours to review the text.<h3>03　Settle</h3>Release, refund or resolve by consensus.</aside></section>
 <section id="cases"><div class="row"><h2>Demo Center</h2><small>4 settled cases · No wallet needed</small></div><div id="cards"></div></section>
 <div class="row"><h2>Deal history</h2><small>Saved in this browser</small></div>
-<form id="lookup"><input required id="lookupId" placeholder="Paste a deal link or ID" aria-label="Deal link or ID"><button>Open deal →</button></form><div id="list"></div></div>
+<form id="lookup"><input required disabled id="lookupId" placeholder="Paste a deal link or ID" aria-label="Deal link or ID"><button disabled id="openDeal">Open deal →</button></form><div id="list"></div></div>
 <div id="detail" hidden><a href="./">← All deals</a><div id="content"></div></div>
 <form hidden id="create"><a href="./">← All deals</a><h2>Create a writing deal</h2>
 <p>Invite a seller to a public text-only agreement. Funds stay in your wallet until they accept and you fund the deal.</p>
