@@ -71,3 +71,10 @@ main,header,footer{max-width:984px}
 #home details{padding:16px 0}
 #detail .timeline{margin-top:30px}
 @media(max-width:660px){.intro{display:block;padding:28px 0 18px}.intro p{font-size:14px}#new{margin-top:18px;padding:10px 14px;font-size:14px}#nav{gap:11px}#nav button{font-size:13px}.task{grid-template-columns:36px 1fr;padding:16px;gap:12px}.task .symbol{width:36px;height:36px;font-size:20px;border-radius:10px}.task div:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #314257;padding-top:10px}.task strong{font-size:16px}}
+.mode{display:inline-block;margin-left:12px;padding:3px 10px;border-radius:16px;background:#203750;color:#bdd6f7;font-size:12px}
+#review{margin-top:18px;padding:20px;border:1px solid #795e39;background:#302b26;border-radius:14px;color:#f3ddba}
+#review.ready{background:#113831;border-color:#377962;color:#b3f4db}
+#review p{margin:8px 0;color:inherit;font-size:14px}
+#review button{margin-top:10px;width:100%;font-size:16px}
+.countdown{display:block;color:#ffcb7f;font-variant-numeric:tabular-nums;font-size:clamp(18px,3vw,26px)}
+.countdown.ready{color:#a3f4d4}.task .countdown{font-size:14px}
