@@ -1,0 +1,61 @@
+{
+  "key": "0xc746e022a7cec187b0b7f959f4c20cd8340add38-9aca165934444c6fac73ceaf336fc065",
+  "contract": "0x729ddF86d7e7e412F340d6930fC729A3356f33b6",
+  "steps": [
+    {
+      "action": "create",
+      "tx": "0xfe5e80532ea3e97cab2c9273aa443b2cba0f0b5c5967de4c3bf297bdf029d09b",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "accept",
+      "tx": "0x7ba7f1100a9e723f234830f895cd10fe0a7ed197434c4ce870c2fe57f8323eb7",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "fund",
+      "tx": "0x2c37be29fc61d68a6c978a02f9fde6d0b2a9528713b9e4e184a625b7394aaa7b",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "refund",
+      "tx": "0xde7dcdbe6877f018eb195f4e1ac6fd406f0e30efc69c64850f7a75715a4d6af6",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "deal": {
+    "buyer": "0xc746e022a7cec187b0b7f959f4c20cd8340add38",
+    "seller": "0x45726702f40aba2ae2da4774c8da24085738a3a4",
+    "title": "Two-line product copy",
+    "criteria": [
+      "Include the exact word Ocean.",
+      "Include the exact word Forest."
+    ],
+    "amount": "1000000000000000",
+    "days": 3,
+    "stage": "Closed",
+    "created": 1797483283,
+    "deadline": 1797742505,
+    "reason": "Seller refund",
+    "sellerPaid": "0",
+    "buyerRefund": "1000000000000000",
+    "closed": 1797483314
+  },
+  "passed": true
+}

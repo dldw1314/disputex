@@ -1,0 +1,92 @@
+{
+  "key": "0x334cc7cef0850414fd5d3236c64eea1ffa7df50d-7324b6ae2bb349a7b54f7f7a8e761199",
+  "contract": "0x729ddF86d7e7e412F340d6930fC729A3356f33b6",
+  "steps": [
+    {
+      "action": "create",
+      "tx": "0x9a5c69673acbe4ef81cf1edc6984b9439bbdec199800141e7fd2a36024c670d7",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "accept",
+      "tx": "0xda9705634f4d53cd0e6c4a5bcd2d1ab18a3635a3a9ec2c5f26bbdcbe855aefa6",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "fund",
+      "tx": "0x25d03e9365398ee0bb6f47dc3fa9d0b29feb13c662acf919b06a78f823289833",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "deliver",
+      "tx": "0x79b4f7404adcb9e4db26d156708cba4a6c80b5a3aeb18b94e3e9fb5119d51afd",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "dispute",
+      "tx": "0x620c03b86250f0d11c2991915cb577cb731f7f48defcac7fa29b1f0606696a80",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "reply",
+      "tx": "0xbe599ecb9b60d35268b0b1168dd8c11b37b26b06c2eb83a5fe9640889ac527ef",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "resolve",
+      "tx": "0x52a05572db2211adbf6fdbdcc1351baca44773a1be44fe5248eb0520a0839bc3",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "deal": {
+    "buyer": "0x334cc7cef0850414fd5d3236c64eea1ffa7df50d",
+    "seller": "0x20681d3b7e94a82259a1f0866d066abd3e53b688",
+    "title": "Two-line product copy",
+    "criteria": [
+      "Include the exact word Ocean.",
+      "Include the exact word Forest."
+    ],
+    "amount": "1000000000000000",
+    "days": 3,
+    "stage": "Closed",
+    "created": 1797483380,
+    "deadline": 1797656243,
+    "delivery": "Ocean air.\nBlue skies.",
+    "objection": "Forest is missing.",
+    "reply": "I included Ocean but omitted the second requested word.",
+    "grades": "PF",
+    "reason": "Consensus",
+    "sellerPaid": "500000000000000",
+    "buyerRefund": "500000000000000",
+    "closed": 1797483476
+  },
+  "passed": true
+}

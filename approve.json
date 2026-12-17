@@ -1,0 +1,71 @@
+{
+  "key": "0x27b38c4c34a26db0cd02c912a62cd35d11595012-c26b58ca61524d2c8b9d66f4be514503",
+  "contract": "0x729ddF86d7e7e412F340d6930fC729A3356f33b6",
+  "steps": [
+    {
+      "action": "create",
+      "tx": "0x5fb37cdbe089775cc07d616f6574917ccf7ce5bac22aa491c657ede8e1bf4a00",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "accept",
+      "tx": "0xc2d51eb1276b666c517d73d99be39ff5f920d1537e937da1c51ca0d4b5d50c43",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "fund",
+      "tx": "0x3502fb1e4a4e830e4a9aff533b50cc1bfffbaf1185fcb039b428e44ecc7c25db",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "deliver",
+      "tx": "0x9beb22f3882f6330389d4cca102831a84feb028f855f15e2cf0622439f8132af",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "approve",
+      "tx": "0x8d19f7268f7160e779dcea2ba1625fedb814307a2e6152cccbf70ceb91cc3b15",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "deal": {
+    "buyer": "0x27b38c4c34a26db0cd02c912a62cd35d11595012",
+    "seller": "0x2cecb3adac54ca33de618226f1d67f0a03681446",
+    "title": "Two-line product copy",
+    "criteria": [
+      "Include the exact word Ocean.",
+      "Include the exact word Forest."
+    ],
+    "amount": "1000000000000000",
+    "days": 3,
+    "stage": "Closed",
+    "created": 1797483380,
+    "deadline": 1797656227,
+    "delivery": "Ocean air.\nBlue skies.",
+    "reason": "Buyer approval",
+    "sellerPaid": "1000000000000000",
+    "buyerRefund": "0",
+    "closed": 1797483443
+  },
+  "passed": true
+}

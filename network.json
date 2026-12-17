@@ -1,0 +1,9 @@
+{
+  "sha256": "14d5affd15e4102e16609b403bf2c74fb3fce1d305ddeaefdc37a315c7aabf90",
+  "tx": "0xf021ef7577ec5a64fa02993cdb881174819d75d372c5bc58a2a946ab96132fa4",
+  "address": "0x729ddF86d7e7e412F340d6930fC729A3356f33b6",
+  "lifecycle": {
+    "state": "finalized",
+    "outcome": "accepted"
+  }
+}
