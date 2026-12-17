@@ -78,3 +78,7 @@ main,header,footer{max-width:984px}
 #review button{margin-top:10px;width:100%;font-size:16px}
 .countdown{display:block;color:#ffcb7f;font-variant-numeric:tabular-nums;font-size:clamp(18px,3vw,26px)}
 .countdown.ready{color:#a3f4d4}.task .countdown{font-size:14px}
+
+#create .templates{grid-template-columns:repeat(3,1fr)}
+#create .templates button{text-align:center;padding:10px 3px}
+@media(max-width:550px){#create .templates{grid-template-columns:repeat(2,1fr)}}
