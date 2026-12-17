@@ -1,36 +1,25 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DisputeX · Text escrow</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=5"><script type="module" src="app.js?v=5"></script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DisputeX · Task marketplace</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=6"><script type="module" src="app.js?v=6"></script>
 <header><a href="./"><img src="mark.svg" width="37" alt="">DisputeX</a><small>● StudioNet</small><button disabled id="wallet">Connect wallet</button></header>
 <main>
 <div id="home">
-<div class="market">
-<nav id="nav"><small>WORKSPACE</small>
-<button data-tab="Marketplace" aria-pressed="true">Marketplace</button>
-<button data-tab="My tasks">My tasks</button>
-<button data-tab="My listings">My listings</button>
-<button data-tab="Disputes">Disputes</button>
-<button disabled id="demo">Demo Center ↓</button>
-</nav><section class="board">
-<div class="row"><h1 id="heading">Marketplace</h1><button class="primary" disabled id="new">＋ Post a task</button></div>
-<p>Write a tweet or translate a text. Publishers lock test GEN up front. GenLayer settles disputes against the agreed requirements.</p>
-<div id="stats"></div>
-<div class="row"><h3>Task board</h3><button id="refresh">Refresh ↻</button></div>
+<section class="intro"><div><small>GENLAYER　/　TASK MARKETPLACE</small>
+<h1>Pick a task. <i>Earn test GEN.</i></h1>
+<p>Write a tweet or translate a text. Rewards are locked up front and released after approval.</p></div>
+<button class="primary" disabled id="new">＋ Post a task</button></section>
+<nav id="nav"><button data-tab="Marketplace" aria-pressed="true">Find tasks</button><button data-tab="My tasks">My tasks</button><button data-tab="My listings">My listings</button></nav>
+<div class="row"><h3 id="heading">Available tasks</h3><button id="refresh">Refresh ↻</button></div>
 <div id="tasks" aria-live="polite">Loading StudioNet tasks…</div>
-<h3>Start with a template</h3>
-<div class="templates"><button data-type="Tweet"><small>TWEET · TEMPLATE</small>Write a GenLayer post <i>↗</i></button><button data-type="Translation"><small>TRANSLATION · TEMPLATE</small>English to Chinese <i>↗</i></button></div>
-</section></div>
-<section id="cases"><div class="row"><h2>Demo Center</h2><small>4 settled cases · No wallet needed</small></div><div id="cards"></div></section>
-<div class="row"><h2>Deal history</h2><small>Saved in this browser</small></div>
-<form id="lookup"><input required disabled id="lookupId" placeholder="Paste a deal link or ID" aria-label="Deal link or ID"><button disabled id="openDeal">Open deal →</button></form><div id="list"></div></div>
+<details><summary>How do I get paid?</summary><p>Connect a wallet and claim a task. Submit your text before the deadline. Approval releases the reward. If the publisher does not respond within 48 hours of submission, reopen My tasks and select Claim reward. GenLayer reviews disputes against the requirements.</p></details></div>
 <div id="detail" hidden><a href="./">← Marketplace</a><div id="content"></div></div>
 <form hidden id="create"><a href="./">← Marketplace</a><h2>Post a public task</h2>
 <p>Your reward goes into escrow when you publish. The first other wallet to claim gets the task. Cancel before a claim to recover the reward. Public text only.</p>
-<label>Title<input name="title" required maxlength="80" placeholder="Product launch copy"></label>
+<div class="templates"><button type="button" data-type="Tweet">Use tweet template</button><button type="button" data-type="Translation">Use translation template</button></div><label>Title<input name="title" required maxlength="80" placeholder="Product launch copy"></label>
 <label>Category<select name="category"><option>Tweet</option><option>Translation</option></select></label>
 <label>Brief or original text<textarea required minlength="3" maxlength="1200" name="brief" placeholder="Paste the text or describe the writing task. No links or attachments."></textarea></label>
-<label>Test GEN · 0.0001 to 1<input type="number" required name="amount" value="0.001" min="0.0001" max="1" step="0.0001"></label>
+<label>Reward in test GEN · 0.0001 to 1<input type="number" required name="amount" value="0.001" min="0.0001" max="1" step="0.0001"></label>
 <label>Delivery window in days after claim<input name="days" required type="number" min="1" max="30" value="3"></label>
 <label>Equal-weight requirements · one per line, up to five<textarea required name="terms" placeholder="Include the product name Ocean.&#10;Write exactly two sentences."></textarea></label>
-<h3>Before you sign</h3><div id="policy"></div><button class="primary">Publish & fund →</button></form>
+<details><summary>Review settlement rules</summary><div id="policy"></div></details><button class="primary">Publish & fund →</button></form>
 <div id="status" role="status"></div><button id="resume" hidden>Check transaction</button></main>
 <footer>StudioNet only · Test tokens have no cash value. All submissions are public. Never include personal information or secrets.</footer>
 <dialog id="picker"><h2>Choose a wallet</h2><div></div><button>Cancel</button></dialog></html>

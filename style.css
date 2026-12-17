@@ -48,3 +48,26 @@ nav button[aria-pressed=true],nav button:hover{color:#a3f4d4;background:#163839}
 select{display:block;background:#0b1625;color:white;padding:12px;border:1px solid #354962;border-radius:10px;width:100%;margin:6px 0 16px}
 @media(max-width:850px){.market{display:block;padding:18px 0}nav{display:flex;overflow:auto;gap:6px;margin-bottom:22px}nav button{white-space:nowrap;width:auto}nav small{display:none}#stats{grid-template-columns:1fr 1fr}}
 @media(max-width:550px){.templates{grid-template-columns:1fr}.board h1{font-size:28px}.task{font-size:13px}.board .row{gap:6px}}
+main,header,footer{max-width:984px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:60px 0 35px}
+.intro h1{font-size:clamp(34px,4.2vw,56px);margin:14px 0;letter-spacing:-.05em}
+.intro small{font-size:11px;letter-spacing:2px;font-weight:bold}
+.intro p{margin:0;max-width:58ch;font-size:16px}
+#new{flex:none;padding:15px 22px;font-size:16px}
+#nav{display:flex;gap:18px;border-bottom:1px solid #314257;margin-bottom:24px}
+#nav button{width:auto;border-radius:0;padding:12px 4px;color:#9db1c8;background:none;border-bottom:2px solid transparent;white-space:nowrap}
+#nav button[aria-pressed=true]{color:#a3f4d4;border-color:currentColor}
+#heading{margin:0;font-size:20px}
+#refresh{padding:6px 11px;font-size:13px;color:#bdd0e5;background:transparent}
+#tasks{max-height:none;margin-top:18px;display:grid;gap:14px}
+.task{display:grid;grid-template-columns:52px 1fr auto;gap:18px;border:1px solid #2a455c;background:linear-gradient(110deg,#172d43,#102137);border-radius:16px;padding:22px}
+.task:hover{border-color:#77d7bb}
+.task .symbol{display:grid;place-items:center;width:52px;height:52px;background:#1b4746;color:#a3f4d4;border-radius:15px;font-size:26px}
+.task .Translation{background:#293d64;color:#a9caff}
+.task strong{font-size:18px;overflow-wrap:anywhere}
+.task div>span{font-size:12px;color:#9fb4c8}
+.task div:last-child b{font-size:20px}.task div:last-child small{color:#ccdbed}
+.task div:nth-child(2){min-width:0}
+#home details{padding:16px 0}
+#detail .timeline{margin-top:30px}
+@media(max-width:660px){.intro{display:block;padding:28px 0 18px}.intro p{font-size:14px}#new{margin-top:18px;padding:10px 14px;font-size:14px}#nav{gap:11px}#nav button{font-size:13px}.task{grid-template-columns:36px 1fr;padding:16px;gap:12px}.task .symbol{width:36px;height:36px;font-size:20px;border-radius:10px}.task div:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #314257;padding-top:10px}.task strong{font-size:16px}}
