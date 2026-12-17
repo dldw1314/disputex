@@ -6,7 +6,9 @@ import config from '../dist/network.json';
 const {address}=config;
 import market from '../dist/market.json';
 const automatic=id=>/^(x-(tweet|translation)|y-[1-4])$/.test(id);
-const target=id=>automatic(id)?market.auto[id[0]]:id.startsWith('m-')?market.address:address;
+import writing from '../dist/writing.json';
+const onchain=id=>id.replace(/^w-/,'m-');
+const target=id=>id.startsWith('w-')?writing.address:automatic(id)?market.auto[id[0]]:id.startsWith('m-')?market.address:address;
 const client=createClient({chain:studionet});
 const providers=new Map();
 let provider,user,busy=false,deal,key=location.hash.slice(1);
@@ -17,7 +19,7 @@ const load=(name,fallback)=>{
 };
 const save=(name,v)=>localStorage.setItem(prefix+name,JSON.stringify(v));
 let pending=load('pending',null);
-if(pending && (!/^0x[a-f0-9]{64}$/i.test(pending.hash)||!automatic(pending.id)&&!/^(?:m-)?0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(pending.id)))pending=null;
+if(pending && (!/^0x[a-f0-9]{64}$/i.test(pending.hash)||!automatic(pending.id)&&!/^(?:[wm]-)?0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(pending.id)))pending=null;
 const gen=x=>(BigInt(x)/10n**18n)+'.'+(BigInt(x)%10n**18n).toString().padStart(18,'0').replace(/0+$/,'').padEnd(1,'0');
 const policy='Public text only. No attachments or external links are reviewed. Accept and fund within 7 days of creation. The seller has the agreed delivery window from funding. No delivery by then allows a refund. After delivery, the buyer has 48 hours to dispute before the seller can claim payment. The seller has 48 hours to respond. Once they reply or time expires, either party can request GenLayer review. Each passed requirement earns an equal share. If unclear, either party can trigger a 50/50 split after 7 days. If arbitration stalls, the same option opens 7 days after the reply window. Timeouts require a transaction. Test network fees apply.';
 const marketPolicy=policy.replace('Accept and fund within 7 days of creation.','Claims close after 7 days. The publisher can cancel an unclaimed listing even after expiry.').replace('from funding','from claim');
@@ -113,12 +115,12 @@ function attach(p,account){
 }
 $('wallet').onclick=()=>guard(user?disconnect:connect);
 async function read(id){
- const raw=await client.readContract({address:target(id),functionName:'get_deal',args:[id]});
+ const raw=await client.readContract({address:target(id),functionName:'get_deal',args:[onchain(id)]});
  if(!raw)throw Error('Deal not found. Check the link or try again.');
  return JSON.parse(raw);
 }
 async function open(id){
- if(!automatic(id)&&!/^(?:m-)?0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(id))throw Error('Invalid deal ID.');
+ if(!automatic(id)&&!/^(?:[wm]-)?0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(id))throw Error('Invalid deal ID.');
  key=id;deal=await read(id);
  history.replaceState(null,'','#'+id);
  $('home').hidden=$('create').hidden=true;$('detail').hidden=false;
@@ -147,7 +149,7 @@ async function send(id,functionName,args,value=0n){
  notify('Estimating StudioNet fees…');
  const {distribution,feeValue,messageAllocations}=await writer.estimateTransactionFees();
  const fees={distribution,feeValue,messageAllocations};
- const call={address:target(id),functionName,args,value,fees};
+ const call={address:target(id),functionName,args:id.startsWith('w-')&&functionName==='act'?[onchain(id),...args.slice(1)]:args,value,fees};
  try{await writer.simulateWriteContract(call)}
  catch(e){throw Error(automatic(id)?'Check your submission, handle, task code and public post availability. No transaction sent.':'Preview failed. Refresh the deal and check your role and test balance. No transaction sent.')}
  await assertStudioSigner(p,account);
@@ -352,7 +354,7 @@ $('create').onsubmit=e=>{
   const nonce=crypto.randomUUID().replaceAll('-','');
   const amount=BigInt(Math.round(Number(data.get('amount'))*10000))*10n**14n;
   if(!confirm('Publish publicly and lock '+gen(amount)+' test GEN?'))return;
-  await send('m-'+user+'-'+nonce,'publish',[nonce,data.get('category'),title,brief,terms,Number(data.get('days'))],amount);
+  await send((['Tweet','Translation'].includes(data.get('category'))?'m-':'w-')+user+'-'+nonce,'publish',[nonce,data.get('category'),title,brief,terms,Number(data.get('days'))],amount);
  });
 };
 function splitBar(parent,d){
@@ -374,7 +376,7 @@ function draw(){
  filtered.sort((a,b)=>Number(active(b))-Number(active(a)));
  for(const d of filtered){
   const card=el('a','',panel);card.href='./?task=1#'+d.key;card.className='task';
-  el('span',d.category==='Tweet'?'✎':'文',card).className='symbol '+d.category;
+  el('span',({Tweet:'✎',Translation:'文',Copywriting:'Aa',Summary:'≡',Editing:'✐',FAQ:'?'})[d.category],card).className='symbol '+d.category;
   const l=el('div','',card);
   el('small',(automatic(d.key)?'Auto-check · ':'Publisher review · ')+d.category+'  ·  '+d.days+(d.days===1?' day':' days')+' to deliver',l);
   el('strong',d.title,l);
@@ -391,11 +393,18 @@ async function refresh(){
  if(loading)return;
  loading=true;$('refresh').disabled=true;
  try{
-  let cursor=0;const found=[];
-  do{
-   const page=JSON.parse(await client.readContract({address:market.address,functionName:'listings',args:[cursor]}));
-   found.push(...page.items);cursor=page.next;
-  }while(cursor);
+  async function pageList(contract,kind){
+   let cursor=0;const found=[];
+   do{
+    const page=JSON.parse(await client.readContract({address:contract,functionName:'listings',args:[cursor]}));
+    for(const d of page.items)found.push({...d,key:kind+d.key.slice(1)});
+    cursor=page.next;
+   }while(cursor);
+   return found;
+  }
+  const lists=await Promise.allSettled([pageList(market.address,'m'),pageList(writing.address,'w')]);
+  const found=lists.flatMap(r=>r.status==='fulfilled'?r.value:[]);
+  if(lists.some(r=>r.status==='rejected'))notify('Some listings could not load. Refresh to retry.');
   const extra=await Promise.allSettled(Object.values(market.auto).map(async addr=>JSON.parse(await client.readContract({address:addr,functionName:'listings',args:[]}))));
   rows=[...extra.flatMap(x=>x.status==='fulfilled'?x.value:[]),...found];draw();
   if(extra.some(x=>x.status==='rejected'))notify('Some samples could not load. Refresh to retry.');
@@ -412,6 +421,17 @@ for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{
 for(const button of document.querySelectorAll('[data-type]'))button.onclick=()=>{
  $('create').reset();
  const f=$('create').elements,tweet=button.dataset.type==='Tweet';
+ const sample={
+ Copywriting:['Write a product introduction','Introduce a reusable water bottle with a 500 ml capacity and a steel body.',['Write 40–60 words.','Mention the 500 ml capacity.','Mention the steel body.']],
+ Summary:['Summarize a release announcement','Our app now supports offline notes. Cloud sync is coming in June. Current users can upgrade for free.',['Use one sentence.','Mention offline notes and free upgrades.','Describe cloud sync as upcoming.']],
+ Editing:['Proofread a short email','Correct this email: We has received you order. It ship on Friday.',['Correct grammar and spelling.','Keep the Friday shipping date.']],
+ FAQ:['Create a short FAQ','Support is available Monday to Friday. Returns are accepted for 14 days.',['Write two question and answer pairs.','Include support days.','Include the return window.']]
+ }[button.dataset.type];
+ if(sample){
+   f.category.value=button.dataset.type;
+   f.title.value=sample[0];f.brief.value=sample[1];f.terms.value=sample[2].join('\n');
+   return;
+ }
  f.category.value=button.dataset.type;
  f.title.value=tweet?'Write a GenLayer tweet':'Translate a product update';
  f.brief.value=tweet?'Write one English promotional tweet introducing GenLayer Intelligent Contracts. Submit the draft only.':'Translate into Simplified Chinese: GenLayer supports 12 languages and connects 3 communities.';

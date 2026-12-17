@@ -21,7 +21,7 @@ with sync_playwright() as pw:
  t.click('button:has-text("Connect to claim")')
  t.click('dialog button:has-text("Cancel")')
  assert t.is_visible('#detail article')
- for kind in ['Tweet','Translation']:
+ for kind in ['Tweet','Translation','Copywriting','Summary','Editing','FAQ']:
   t.goto(url)
   t.click('#new')
   if kind=='Tweet':t.click('dialog button:has-text("MetaMask")')
