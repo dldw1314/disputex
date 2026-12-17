@@ -1,0 +1,92 @@
+{
+  "key": "m-0x844a51964c1866b2f3fcfd53c7c2fe4310cf4214-11e25d6ef9464849ac492cd8f0b0f53d",
+  "buyer": "0x844a51964c1866b2f3fcfd53c7c2fe4310cf4214",
+  "worker": "0xb993ebb1930b97a3e5d78261ead55a06dec5d991",
+  "steps": [
+    {
+      "tx": "0x291c8fce251a823de368ca1f4612e2b938a3158916594cd966c46fc62d2425e8",
+      "step": "publish",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0xa44015e37de212e6df65fd40fa1390fce68cf71e8518591274462d11a5e7c648",
+      "step": "take",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x135a5c52670364633a14fda31232adf95c25218a231494de7e33ffcdd1026995",
+      "step": "deliver",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0xb703bc1af74ca0a29187632a15689ca79c6672015a32c6380053f89856a53455",
+      "step": "dispute",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x6b5ffa548b6117189ff117da998742e5ff32797e448976fa04dc6c97e397343e",
+      "step": "reply",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0xc932003e8fcf38d61708bf694c13e3de2b04f36a69d180501a1529abc5f4db97",
+      "step": "resolve",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "address": "0x3B129Daf493294b6a87E70c65f94f6005ee2B9DA",
+  "initial": {
+    "buyer": 1000000000000000000,
+    "worker": 1000000000000000000,
+    "contract": 0
+  },
+  "before": {
+    "buyer": 989842732499998354,
+    "worker": 999764101999997296,
+    "contract": 10000000000000000
+  },
+  "after": {
+    "buyer": 994714232249997531,
+    "worker": 1004764101999997296,
+    "contract": 0
+  },
+  "result": {
+    "key": "m-0x844a51964c1866b2f3fcfd53c7c2fe4310cf4214-11e25d6ef9464849ac492cd8f0b0f53d",
+    "category": "Summary",
+    "brief": "Summarize: The app is free. Offline notes are available.",
+    "buyer": "0x844a51964c1866b2f3fcfd53c7c2fe4310cf4214",
+    "seller": "0xb993ebb1930b97a3e5d78261ead55a06dec5d991",
+    "title": "StudioNet QA / Summary",
+    "criteria": [
+      "Mention free access.",
+      "Mention offline notes."
+    ],
+    "amount": "10000000000000000",
+    "days": 1,
+    "stage": "Closed",
+    "created": 1797504943,
+    "deadline": 1797677783,
+    "delivery": "The app is free.",
+    "objection": "The second requirement was omitted.",
+    "reply": "I delivered only the first requirement.",
+    "grades": "PF",
+    "reason": "Consensus",
+    "sellerPaid": "5000000000000000",
+    "buyerRefund": "5000000000000000",
+    "closed": 1797505051
+  },
+  "net": 5000000000000000,
+  "passed": true
+}

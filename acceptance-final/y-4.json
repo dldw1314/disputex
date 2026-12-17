@@ -1,0 +1,99 @@
+{
+  "key": "y-4",
+  "buyer": "0x630900a40ceefcb108fa130a16def26405d2df2c",
+  "worker": "0x53d1856aec34730b2c2a965361d873b3ce5a0d0a",
+  "steps": [
+    {
+      "tx": "0xac8019e2e3e7ec14d970afdf8f22e4ccc3a105840c323f5e975afb6a65bae3dd",
+      "step": "deploy",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x2d2eae4f9d788debb52109b3a787a03b0ad6b7be60ffc4f6a07938c658cf45a7",
+      "step": "publish",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x13762ef6c22dfa7b27d69b64f72c3a168ac0a37d8f6ea11e3b917be47446aa94",
+      "step": "take",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x4322cd1afea7de7e8c291208ed68299960a8db768f919e291ecc98a7da6708a1",
+      "step": "reject-deliver",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_ERROR"
+    },
+    {
+      "tx": "0x61b2405e147fb794907f8ad9886064a4fa50c7a117ac73826d6968b3a42cbee3",
+      "step": "deliver",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "address": "0x64EFbAC794bB81ad0AC7806B0977F78eB905c13f",
+  "initial": {
+    "buyer": 899999999999989648,
+    "worker": 1000000000000000000,
+    "contract": 0
+  },
+  "negative": {
+    "key": "y-4",
+    "category": "Translation",
+    "buyer": "0x630900a40ceefcb108fa130a16def26405d2df2c",
+    "seller": "0x53d1856aec34730b2c2a965361d873b3ce5a0d0a",
+    "stage": "Funded",
+    "deadline": 1797591792,
+    "days": 1,
+    "amount": "100000000000000000",
+    "title": "Translate a task update",
+    "brief": "The task is complete.",
+    "criteria": [
+      "Translate into Simplified Chinese: \u4efb\u52a1\u5df2\u5b8c\u6210\u3002"
+    ],
+    "required": "\u4efb\u52a1\u5df2\u5b8c\u6210\u3002",
+    "started": 1797505392
+  },
+  "before": {
+    "buyer": 699842690749998354,
+    "worker": 999842739999998119,
+    "contract": 300000000000000000
+  },
+  "after": {
+    "buyer": 699842690749998354,
+    "worker": 1099716430749997296,
+    "contract": 200000000000000000
+  },
+  "result": {
+    "key": "y-4",
+    "category": "Translation",
+    "buyer": "0x630900a40ceefcb108fa130a16def26405d2df2c",
+    "seller": "0x53d1856aec34730b2c2a965361d873b3ce5a0d0a",
+    "stage": "Closed",
+    "deadline": 1797591792,
+    "days": 1,
+    "amount": "100000000000000000",
+    "title": "Translate a task update",
+    "brief": "The task is complete.",
+    "criteria": [
+      "Translate into Simplified Chinese: \u4efb\u52a1\u5df2\u5b8c\u6210\u3002"
+    ],
+    "required": "\u4efb\u52a1\u5df2\u5b8c\u6210\u3002",
+    "started": 1797505392,
+    "delivery": "\u4efb\u52a1\u5df2\u5b8c\u6210\u3002",
+    "reason": "Verified",
+    "sellerPaid": "100000000000000000",
+    "buyerRefund": "0",
+    "closed": 1797505460
+  },
+  "net": 99873690749999177,
+  "passed": true
+}

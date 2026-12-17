@@ -1,0 +1,92 @@
+{
+  "key": "m-0xbb70ddf5432b6ab14ef980aac6ff73d11d17c11f-500d0328324f46158b15bb99a6cb3883",
+  "buyer": "0xbb70ddf5432b6ab14ef980aac6ff73d11d17c11f",
+  "worker": "0xc2c5f9d46a18e06c4e95445cedd7400c5f71ccfe",
+  "steps": [
+    {
+      "tx": "0xa76ca1b5fafab27ecf05de58b9a2f0c5925517aa376a1cda2d591d8828c9aa39",
+      "step": "publish",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x8d6a2b0d96c00e9e81ad0e97118d733e4db258d686521966d74256704023804a",
+      "step": "take",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x69433673cbf830e2a2b7f11e9f39fa837d329901f989bb96498ae51d81c832a0",
+      "step": "deliver",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x0a54354c51fb9a728c42383ced0edc033a42a712350582b1db96db125a61c52f",
+      "step": "dispute",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x64fddce67d4013c10d461ae25d615308709bfc8389447846882f43ccbcece26c",
+      "step": "reply",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0xf50af1e8b2bc44a5d40fdbd256dfa400ec95760b36bfd56b9f64c226755b4c80",
+      "step": "resolve",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "address": "0x3B129Daf493294b6a87E70c65f94f6005ee2B9DA",
+  "initial": {
+    "buyer": 1000000000000000000,
+    "worker": 1000000000000000000,
+    "contract": 10000000000000000
+  },
+  "before": {
+    "buyer": 989842732249998354,
+    "worker": 999764101999997296,
+    "contract": 20000000000000000
+  },
+  "after": {
+    "buyer": 994635583749996768,
+    "worker": 1004764101999997296,
+    "contract": 10000000000000000
+  },
+  "result": {
+    "key": "m-0xbb70ddf5432b6ab14ef980aac6ff73d11d17c11f-500d0328324f46158b15bb99a6cb3883",
+    "category": "FAQ",
+    "brief": "Write a support FAQ about returns.",
+    "buyer": "0xbb70ddf5432b6ab14ef980aac6ff73d11d17c11f",
+    "seller": "0xc2c5f9d46a18e06c4e95445cedd7400c5f71ccfe",
+    "title": "StudioNet QA / FAQ",
+    "criteria": [
+      "Use a question and an answer.",
+      "Mention 14 days."
+    ],
+    "amount": "10000000000000000",
+    "days": 1,
+    "stage": "Closed",
+    "created": 1797505103,
+    "deadline": 1797677952,
+    "delivery": "Q: Can I return an item? A: Yes, returns are accepted.",
+    "objection": "The second requirement was omitted.",
+    "reply": "I delivered only the first requirement.",
+    "grades": "PF",
+    "reason": "Consensus",
+    "sellerPaid": "5000000000000000",
+    "buyerRefund": "5000000000000000",
+    "closed": 1797505213
+  },
+  "net": 5000000000000000,
+  "passed": true
+}

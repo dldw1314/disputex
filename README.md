@@ -31,3 +31,6 @@ Translation exercises use reference strings, ignoring whitespace and common punc
 
 Wallet restoration stores the chosen provider identifier and address locally and checks eth_accounts without requesting another connection. Disconnect clears the local preference. See pair-test.json for the separate two-wallet StudioNet workflow. test_verified.py uses mocked X text and transfers. test_session.py checks the initial six-open-task state with a mock wallet.
 Additional categories (Copywriting, Summary, Editing and FAQ) use writing.py and writing-network.json. The UI uses w- links and maps them to the contract-native m- key. The same review and deadline rules apply. Publishing and claiming require a wallet. Browsing does not.
+## Marketplace verification
+
+[StudioNet acceptance report](ACCEPTANCE.md) · [Read-only verification](verify_acceptance.py)

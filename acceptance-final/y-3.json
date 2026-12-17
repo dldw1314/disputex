@@ -1,0 +1,99 @@
+{
+  "key": "y-3",
+  "buyer": "0xc881ce5306978eb302b13276874055473dc527f6",
+  "worker": "0xe6e6de3f9e1ad09d712a0dffce88724ebb67a82f",
+  "steps": [
+    {
+      "tx": "0x8cb8ee138b5b46d235ca00cc5d73615cdb7f12dfae369e246d22976973640d1c",
+      "step": "deploy",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x7f185b4c05553fa7495903abe0f597c3594ad822b917ccf1390ac754ebd4655d",
+      "step": "publish",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0xa2e358be9fdc4c441d13e00ba3de86a002ded4800bb970413edaf11baf4c0618",
+      "step": "take",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0xb36198a6ab7c1b1c56a16c51a4e7ef8c118ad9ab2c816990573c20c147198bc8",
+      "step": "reject-deliver",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_ERROR"
+    },
+    {
+      "tx": "0x5d47d3375c2dc7ee18aaba8ff890511a6a46d3e34ce78cda504077d4dda43c4e",
+      "step": "deliver",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "address": "0x3136F06AC5dfEF0d117AbAB28B79Bf4f89D50FE3",
+  "initial": {
+    "buyer": 899999999999989648,
+    "worker": 1000000000000000000,
+    "contract": 0
+  },
+  "negative": {
+    "key": "y-3",
+    "category": "Translation",
+    "buyer": "0xc881ce5306978eb302b13276874055473dc527f6",
+    "seller": "0xe6e6de3f9e1ad09d712a0dffce88724ebb67a82f",
+    "stage": "Funded",
+    "deadline": 1797591790,
+    "days": 1,
+    "amount": "100000000000000000",
+    "title": "Translate a welcome message",
+    "brief": "Welcome to GenLayer!",
+    "criteria": [
+      "Translate into Simplified Chinese: \u6b22\u8fce\u6765\u5230GenLayer\uff01"
+    ],
+    "required": "\u6b22\u8fce\u6765\u5230GenLayer\uff01",
+    "started": 1797505390
+  },
+  "before": {
+    "buyer": 699842690749998119,
+    "worker": 999842739999998354,
+    "contract": 300000000000000000
+  },
+  "after": {
+    "buyer": 699842690749998119,
+    "worker": 1099716430749997531,
+    "contract": 200000000000000000
+  },
+  "result": {
+    "key": "y-3",
+    "category": "Translation",
+    "buyer": "0xc881ce5306978eb302b13276874055473dc527f6",
+    "seller": "0xe6e6de3f9e1ad09d712a0dffce88724ebb67a82f",
+    "stage": "Closed",
+    "deadline": 1797591790,
+    "days": 1,
+    "amount": "100000000000000000",
+    "title": "Translate a welcome message",
+    "brief": "Welcome to GenLayer!",
+    "criteria": [
+      "Translate into Simplified Chinese: \u6b22\u8fce\u6765\u5230GenLayer\uff01"
+    ],
+    "required": "\u6b22\u8fce\u6765\u5230GenLayer\uff01",
+    "started": 1797505390,
+    "delivery": "\u6b22\u8fce\u6765\u5230 GenLayer\uff01",
+    "reason": "Verified",
+    "sellerPaid": "100000000000000000",
+    "buyerRefund": "0",
+    "closed": 1797505458
+  },
+  "net": 99873690749999177,
+  "passed": true
+}

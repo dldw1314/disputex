@@ -1,0 +1,97 @@
+{
+  "key": "x-translation",
+  "buyer": "0xc6ebd36052e074c1187751e90491077f8d1747fc",
+  "worker": "0x6fe0cbe65616e0a3038aaf615477993dd37d6475",
+  "steps": [
+    {
+      "tx": "0x0cf9f1d735f2dcaedb34429bd041c81f6ed5fefff0f009b8fc6bd2a5ce214b5a",
+      "step": "deploy",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x2f8da984fe4ef77301b7bce4a8fb706a87c7ff172b179ae685b1c7cab61f7f4d",
+      "step": "publish",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0xbdf6233ad92ce4522d13284fd6cabcb96e035b9370520762b9569da49f200f85",
+      "step": "take",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x223db671559d98eb2e94f5c4da4f231c23d000100441f3f882a647919a3260af",
+      "step": "reject-deliver",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_ERROR"
+    },
+    {
+      "tx": "0x61372f803cad6e3a19a0ceb0928df1d11047d1c6daa7a82481ac254fa788a02d",
+      "step": "deliver",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "address": "0x31cb91eD5820A5A18b765Bc21B2c40dC235d4381",
+  "initial": {
+    "buyer": 899999999999989648,
+    "worker": 1000000000000000000,
+    "contract": 0
+  },
+  "negative": {
+    "key": "x-translation",
+    "category": "Translation",
+    "buyer": "0xc6ebd36052e074c1187751e90491077f8d1747fc",
+    "seller": "0x6fe0cbe65616e0a3038aaf615477993dd37d6475",
+    "stage": "Funded",
+    "deadline": 1797591372,
+    "days": 1,
+    "amount": "10000000000000000",
+    "title": "Translate a short update into Chinese",
+    "brief": "Translate: Our team tested 12 GenLayer contracts and completed 3 reviews.",
+    "criteria": [
+      "Use the reference wording shown below. Spaces and common punctuation are ignored."
+    ],
+    "started": 1797504972
+  },
+  "before": {
+    "buyer": 989842700499998354,
+    "worker": 999842739749998354,
+    "contract": 10000000000000000
+  },
+  "after": {
+    "buyer": 989842700499998354,
+    "worker": 1009716429499997531,
+    "contract": 0
+  },
+  "result": {
+    "key": "x-translation",
+    "category": "Translation",
+    "buyer": "0xc6ebd36052e074c1187751e90491077f8d1747fc",
+    "seller": "0x6fe0cbe65616e0a3038aaf615477993dd37d6475",
+    "stage": "Closed",
+    "deadline": 1797591372,
+    "days": 1,
+    "amount": "10000000000000000",
+    "title": "Translate a short update into Chinese",
+    "brief": "Translate: Our team tested 12 GenLayer contracts and completed 3 reviews.",
+    "criteria": [
+      "Use the reference wording shown below. Spaces and common punctuation are ignored."
+    ],
+    "started": 1797504972,
+    "delivery": "\u6211\u4eec\u7684\u56e2\u961f\u6d4b\u8bd5\u4e8612\u4efd GenLayer \u5408\u7ea6\uff0c\u5e76\u5b8c\u6210\u4e863\u6b21\u5ba1\u67e5\u3002",
+    "reason": "Verified",
+    "sellerPaid": "10000000000000000",
+    "buyerRefund": "0",
+    "closed": 1797505047
+  },
+  "net": 9873689749999177,
+  "passed": true
+}

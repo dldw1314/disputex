@@ -1,0 +1,75 @@
+{
+  "key": "m-0xe6a8367dfeed1f9c0488695cb3629542e3faab02-9cedd8fc62f8461795f014db35252014",
+  "buyer": "0xe6a8367dfeed1f9c0488695cb3629542e3faab02",
+  "worker": "0xccf9643876709c695cb2333f555de2442103e3bd",
+  "steps": [
+    {
+      "tx": "0x1136cca2bf7d53007f162b67fbdc5c2c32c80a2be7ac63954e7b05b73b0cec8d",
+      "step": "publish",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0xfd554d4b92d5696890530a69ed0b5e309a9f76fa0e719e92475e07799e1e00bd",
+      "step": "take",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x82754f04b628ea9a49cbfb9b4980e89cfb70b613b941f16e8b3db32554af1029",
+      "step": "deliver",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0xabdfc0d6670a0f0660f9390aee76635d5df5aff4ec9023819ef0ef7a77673a73",
+      "step": "approve",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "address": "0x3B129Daf493294b6a87E70c65f94f6005ee2B9DA",
+  "initial": {
+    "buyer": 1000000000000000000,
+    "worker": 1000000000000000000,
+    "contract": 0
+  },
+  "before": {
+    "buyer": 989921365249999177,
+    "worker": 999842735499997883,
+    "contract": 20000000000000000
+  },
+  "after": {
+    "buyer": 989795055999998354,
+    "worker": 1009842735499997883,
+    "contract": 10000000000000000
+  },
+  "result": {
+    "key": "m-0xe6a8367dfeed1f9c0488695cb3629542e3faab02-9cedd8fc62f8461795f014db35252014",
+    "category": "Copywriting",
+    "brief": "Write a short slogan for a bottle.",
+    "buyer": "0xe6a8367dfeed1f9c0488695cb3629542e3faab02",
+    "seller": "0xccf9643876709c695cb2333f555de2442103e3bd",
+    "title": "StudioNet QA / Copywriting",
+    "criteria": [
+      "Include Ocean.",
+      "Mention 500 ml."
+    ],
+    "amount": "10000000000000000",
+    "days": 1,
+    "stage": "Closed",
+    "created": 1797505097,
+    "deadline": 1797677929,
+    "delivery": "Ocean: 500 ml of adventure.",
+    "reason": "Buyer approval",
+    "sellerPaid": "10000000000000000",
+    "buyerRefund": "0",
+    "closed": 1797505181
+  },
+  "net": 10000000000000000,
+  "passed": true
+}

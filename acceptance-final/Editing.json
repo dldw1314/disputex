@@ -1,0 +1,75 @@
+{
+  "key": "m-0x9487eb15c9ebde07f89d55088ce7a73898b4eddc-9886f190acdf489798b92de2700c1eaa",
+  "buyer": "0x9487eb15c9ebde07f89d55088ce7a73898b4eddc",
+  "worker": "0x775ef8e0e5e7b8454c78b448be5a82c581d0dac4",
+  "steps": [
+    {
+      "tx": "0x6f188c2d28e4d1ce94531e4c9513a8ebd76588733b16c8d3eba35a419c0bb50a",
+      "step": "publish",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x62b866525140184ea0aeafeb5431a1920357874bd5adf466f3a988137b2830af",
+      "step": "take",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x6c184273475b41f55e3ccb17ae87abe8a886ca72eaaf6caa6ad5e5d4ef9ae2db",
+      "step": "deliver",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "tx": "0x6bb325aba7c7ae7197d8f4d502683405024074a8d5846b4c8f6c8566ba06d319",
+      "step": "approve",
+      "state": "finalized",
+      "outcome": "accepted",
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "address": "0x3B129Daf493294b6a87E70c65f94f6005ee2B9DA",
+  "initial": {
+    "buyer": 1000000000000000000,
+    "worker": 1000000000000000000,
+    "contract": 10000000000000000
+  },
+  "before": {
+    "buyer": 989921364999999177,
+    "worker": 999842735749997883,
+    "contract": 10000000000000000
+  },
+  "after": {
+    "buyer": 989795055749998354,
+    "worker": 1009842735749997883,
+    "contract": 0
+  },
+  "result": {
+    "key": "m-0x9487eb15c9ebde07f89d55088ce7a73898b4eddc-9886f190acdf489798b92de2700c1eaa",
+    "category": "Editing",
+    "brief": "Fix: We has received you order.",
+    "buyer": "0x9487eb15c9ebde07f89d55088ce7a73898b4eddc",
+    "seller": "0x775ef8e0e5e7b8454c78b448be5a82c581d0dac4",
+    "title": "StudioNet QA / Editing",
+    "criteria": [
+      "Use have received.",
+      "Use your order."
+    ],
+    "amount": "10000000000000000",
+    "days": 1,
+    "stage": "Closed",
+    "created": 1797505258,
+    "deadline": 1797678090,
+    "delivery": "We have received your order.",
+    "reason": "Buyer approval",
+    "sellerPaid": "10000000000000000",
+    "buyerRefund": "0",
+    "closed": 1797505332
+  },
+  "net": 10000000000000000,
+  "passed": true
+}
