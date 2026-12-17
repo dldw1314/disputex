@@ -162,6 +162,43 @@ async function send(id,functionName,args,value=0n){
  pending={hash,id};try{save('pending',pending)}catch{notify('Keep this page open. Transaction '+hash)}
  await track();
 }
+function localTime(seconds){
+ return new Date(seconds*1000).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'long',hour12:false});
+}
+function updateTimer(node){
+ const left=Math.ceil(Number(node.dataset.until)-Date.now()/1000);
+ const clock=[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(n=>String(n).padStart(2,'0')).join(':');
+ const text=left>0?'Review ends in '+clock:'Review period ended';
+ if(node.textContent!==text)node.textContent=text;
+ node.classList.toggle('ready',left<=0);
+}
+function timer(parent,d){
+ const node=el('strong','',parent);
+ node.dataset.until=d.deadline;
+ node.className='countdown';
+ updateTimer(node);
+}
+let nextCheck=0;
+async function tick(){
+ document.querySelectorAll('[data-until]').forEach(updateTimer);
+ const panel=$('review');
+ if(!panel||busy||pending||Date.now()<nextCheck||deal?.stage!=='Review')return;
+ const id=key;
+ const expired=Date.now()>=deal.deadline*1000;
+ if(expired===panel.classList.contains('ready'))return;
+ nextCheck=Date.now()+15000;
+ const draft=$('content').querySelector('textarea')?.value;
+ try{
+  const fresh=await read(id);
+  if(panel!==$('review')||busy||pending||id!==key)return;
+  deal=fresh;
+  render();
+  const input=$('content').querySelector('textarea');
+  if(input&&draft)input.value=draft;
+ }catch{panel.querySelector('p').textContent='Checking settlement status. Retrying in 15 seconds…'}
+}
+setInterval(tick,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 function render(){
  const d=deal, buyer=user===d.buyer,seller=user===d.seller;
  const stage=d.stage,late=Date.now()>=d.deadline*1000;
@@ -170,6 +207,15 @@ function render(){
    el('h2',d.title);
    el('small',buyer?'Your role · Publisher':seller?'Your role · Worker':'Read-only view');
    if(stage==='Closed')splitBar($('content'),d);
+ }
+ el('span',automatic(key)?'Auto-check':'Publisher review · 48h').className='mode';
+ let review;
+ if(stage==='Review'){
+   review=el('section','');review.id='review';
+   review.classList.toggle('ready',late);
+   timer(review,d);
+   el('div','Claim window opens · '+localTime(d.deadline),review);
+   el('p',late?(seller?'Confirm in your wallet to collect '+gen(d.amount)+' test GEN.':buyer?'You can release the reward now.':'Connect the worker wallet to claim the reward.'):'If the publisher approves, payment is released earlier. Without a dispute, the worker can claim after the countdown.',review);
  }
  const box=el('article','');
  el('label',stage+' · '+gen(d.amount)+' test GEN',box);
@@ -251,7 +297,7 @@ function render(){
   return;
  }
  const rules=el('details','',box);el('summary','Settlement rules',rules);el('p',d.category?marketPolicy:policy,rules);
- if(stage==='Review'&&seller)el('p',late?'Review expired. Claim your test GEN now.':'Awaiting approval. Return after the review deadline to claim payment if there is no dispute.');
+ 
  if(stage==='Open'&&seller===false&&d.category&&d.brief.includes('No manual review'))el('p','Sample task · Return 48 hours after delivery and choose Claim reward.');
  if(['Closed','Cancelled'].includes(stage))return;
 
@@ -261,7 +307,7 @@ function render(){
  let input;
  function action(name,label,description){
   if(description){input=el('textarea','');input.placeholder=description;input.setAttribute('aria-label',description);input.maxLength=2000}
-  const btn=el('button',label);btn.className=['cancel','refund','approve'].includes(name)?'secondary':'primary';
+  const btn=el('button',label,name==='timeout'&&review?review:$('content'));btn.className=['cancel','refund','approve'].includes(name)?'secondary':'primary';
   btn.onclick=()=>guard(async()=>{
    const text=description?input.value.trim():'';
    if(description&&!text)throw Error(description);
@@ -330,11 +376,14 @@ function draw(){
   const card=el('a','',panel);card.href='./?task=1#'+d.key;card.className='task';
   el('span',d.category==='Tweet'?'✎':'文',card).className='symbol '+d.category;
   const l=el('div','',card);
-  el('small',(automatic(d.key)?'Auto-check · ':'')+d.category+'  ·  '+d.days+(d.days===1?' day':' days')+' to deliver',l);
+  el('small',(automatic(d.key)?'Auto-check · ':'Publisher review · ')+d.category+'  ·  '+d.days+(d.days===1?' day':' days')+' to deliver',l);
   el('strong',d.title,l);
-  el('span',active(d)?(automatic(d.key)?'Open':'Claim by '+new Date(d.deadline*1000).toLocaleDateString()):d.stage==='Open'?'Expired':d.stage==='Funded'?'In progress':d.stage,l);
+  if(d.stage==='Review'){
+    timer(l,d);
+    el('span','Claim from '+localTime(d.deadline),l);
+  }else el('span',active(d)?(automatic(d.key)?'Open':'Claim by '+new Date(d.deadline*1000).toLocaleDateString()):d.stage==='Open'?'Expired':d.stage==='Funded'?'In progress':d.stage,l);
   const r=el('div','',card);el('b',gen(d.amount)+' GEN',r);
-  el('small',active(d)&&user!==d.buyer?'View task →':'Details →',r);
+  el('small',d.stage==='Review'&&d.seller===user?'Review status →':active(d)&&user!==d.buyer?'View task →':'Details →',r);
  }
  if(!filtered.length&&tab!=='Marketplace')el('p','No matching tasks yet.',panel);
 }
