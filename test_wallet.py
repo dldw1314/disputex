@@ -14,7 +14,7 @@ with sync_playwright() as pw:
       if(method==='eth_sendTransaction')throw Object.assign(Error('Rejected'),{code:4001});
       return ['0x'+'1'.repeat(40)]
     }}""")
-    t.goto(os.getenv('DX_URL','http://127.0.0.1:8791/'))
+    t.goto(os.getenv('DX_URL','http://127.0.0.1:8793/'))
     t.click('#wallet')
     t.click('dialog button:has-text("Cancel")')
     assert not t.evaluate('calls.length')
@@ -28,10 +28,10 @@ with sync_playwright() as pw:
     t.fill('[name=brief]','Sample public text')
     t.on('dialog',lambda d:d.accept())
     t.fill('[name=terms]','One\nOne')
-    t.click('#create button')
+    t.click('#create button.primary')
     assert 'distinct' in t.inner_text('#status')
     t.fill('[name=terms]','Write a sentence.')
-    t.click('#create button')
+    t.click('#create button.primary')
     t.click('dialog button:has-text("MetaMask")')
     t.wait_for_function("calls.includes('eth_sendTransaction')",timeout=30000)
     print(t.inner_text('#status'))

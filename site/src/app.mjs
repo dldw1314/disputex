@@ -3,7 +3,7 @@ import {studionet} from 'genlayer-js/chains';
 import {assertStudioSigner,switchToStudio,walletAddress} from './wallet.mjs';
 const $=id=>document.getElementById(id);
 import config from '../dist/network.json';
-const {address,cases=[]}=config;
+const {address}=config;
 import market from '../dist/market.json';
 const target=id=>id.startsWith('m-')?market.address:address;
 const client=createClient({chain:studionet});
@@ -72,11 +72,6 @@ async function connect(){
  notify('');
 }
 $('wallet').onclick=()=>guard(user?disconnect:connect);
-function remember(id,d){
- const rows=load('history',{});
- rows[id]={title:d.title,stage:d.stage};
- save('history',rows);
-}
 async function read(id){
  const raw=await client.readContract({address:target(id),functionName:'get_deal',args:[id]});
  if(!raw)throw Error('Deal not found. Check the link or try again.');
@@ -84,15 +79,7 @@ async function read(id){
 }
 async function open(id){
  if(!/^(?:m-)?0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(id))throw Error('Invalid deal ID.');
- const example=cases.find(c=>c.key===id);
- let d;
- try{d=await read(id);notify('')}
- catch(error){
-   if(!example)throw error;
-   d=example.deal;
-   notify('Live read unavailable. Showing the saved StudioNet receipt.');
- }
- key=id;deal=d;if(!example)remember(id,d);
+ key=id;deal=await read(id);
  history.replaceState(null,'','#'+id);
  $('home').hidden=$('create').hidden=true;$('detail').hidden=false;
  render();
@@ -139,23 +126,13 @@ function render(){
  const d=deal, buyer=user===d.buyer,seller=user===d.seller;
  const stage=d.stage,late=Date.now()>=d.deadline*1000;
  $('content').replaceChildren();
- const example=cases.find(c=>c.key===key);
- const back=$('detail').querySelector('a');
- back.href=example?'./?view=cases':'./';
- back.textContent=example?'← Demo Center':'← All deals';
- if(example){
-   el('h2',example.title);
-   el('p',example.summary);
-   splitBar($('content'),d);
- }
- if(!example){
+ {
    el('h2',d.title);
-   el('small',buyer?'Your role · Buyer':seller?'Your role · Seller':'Read-only view');
+   el('small',buyer?'Your role · Publisher':seller?'Your role · Worker':'Read-only view');
    if(stage==='Closed')splitBar($('content'),d);
  }
  const box=el('article','');
  el('label',stage+' · '+gen(d.amount)+' test GEN',box);
- if(example)el('h2',d.title,box);
  if(d.brief){el('label',d.category+' · Task brief',box);el('pre',d.brief,box)}
  for(const role of ['buyer','seller'])el('pre',role.toUpperCase()+'   '+(d[role]||'Unassigned'),box);
  el('p',d.days+(d.category?' days after claim':' days to deliver after funding')+(['Closed','Cancelled'].includes(stage)?'':' · Stage deadline '+new Date(d.deadline*1000).toLocaleString()),box);
@@ -178,22 +155,12 @@ function render(){
  }
  for(const k of ['delivery','objection','reply'])if(d[k]){el('label',k.toUpperCase(),box);el('pre',d[k],box)}
  if(d.reason)el('h3',d.reason+' · Seller '+gen(d.sellerPaid)+' / Buyer '+gen(d.buyerRefund)+' GEN',box);
- el('button','Copy deal link',box).onclick=()=>guard(async()=>{await navigator.clipboard.writeText(location.href);notify('Link copied.')});
+ el('button','Copy task link',box).onclick=()=>guard(async()=>{await navigator.clipboard.writeText(location.href);notify('Link copied.')});
  el('button','Refresh',box).onclick=()=>guard(()=>open(key));
  const timeline=el('section','');
  timeline.className='timeline';
- el('h3','Deal timeline',timeline);
+ el('h3','Task timeline',timeline);
  const names={create:'Agreement created',accept:'Seller accepted',fund:'Escrow funded',deliver:'Text delivered',dispute:'Buyer disputed',reply:'Seller replied',resolve:'Consensus finalized',approve:'Buyer released payment',refund:'Seller refunded buyer'};
- if(example){
-   const steps=timeline;
-
-   for(const [i,step] of example.steps.entries()){
-     const link=el('a',String(i+1).padStart(2,'0')+'　'+names[step.action]+' ↗',steps);
-     link.href='https://explorer-studio.genlayer.com/transactions/'+step.tx;
-     link.target='_blank';link.rel='noopener noreferrer';link.className='entry';
-   }
-   return;
- }
  const events=d.category?['Published & funded']:['Agreement created'];
  if(d.category && d.seller)events.push('Task claimed');
  if(!d.category&&!['Offered','Cancelled'].includes(stage))events.push(names.accept);
@@ -205,10 +172,12 @@ function render(){
  if(d.reason)events.push('Settled · '+d.reason);
  if(stage==='Cancelled')events.push('Cancelled');
  events.forEach(x=>el('div','✓　'+x,timeline));
- el('p',d.category?marketPolicy:policy,box);
+ const rules=el('details','',box);el('summary','Settlement rules',rules);el('p',d.category?marketPolicy:policy,rules);
+ if(stage==='Review'&&seller)el('p',late?'Review expired. Claim your test GEN now.':'Awaiting approval. Return after the review deadline to claim payment if there is no dispute.');
+ if(stage==='Open'&&seller===false&&d.category&&d.brief.includes('No manual review'))el('p','Sample task · Return 48 hours after delivery and choose Claim reward.');
  if(['Closed','Cancelled'].includes(stage))return;
 
- if(stage==='Open'&&!buyer&&!late){const take=el('button',user?'Claim task':'Connect to claim');take.className='primary';take.onclick=()=>guard(async()=>{if(!user){await connect();return}if(confirm('Accept the public task terms and start the delivery window?'))await send(key,'act',[key,'take',''])});return}
+ if(stage==='Open'&&!buyer&&!late){const take=el('button',user?'Claim task':'Connect to claim');take.className='primary';take.onclick=()=>guard(async()=>{if(!user){await connect();if(user===d.buyer)return}if(confirm('Accept the public task terms and start the delivery window?'))await send(key,'act',[key,'take',''])});return}
  if(stage==='Open'&&late&&!buyer){el('p','This listing has expired.');return}
  if(!buyer&&!seller){el('p','Connect a party wallet to take action.');return}
  let input;
@@ -235,7 +204,7 @@ function render(){
  }
  if(['Review','Disputed','Unclear'].includes(stage)&&buyer)action('approve','Release all to seller');
  if(['Funded','Review','Disputed','Unclear'].includes(stage)&&seller)action('refund','Refund buyer');
- if(late&&['Funded','Review','Unclear'].includes(stage))action('timeout',({Funded:'Refund buyer',Review:'Pay seller',Unclear:'Split equally'})[stage]);
+ if(late&&['Funded','Review','Unclear'].includes(stage))action('timeout',({Funded:'Refund buyer',Review:seller?'Claim reward':'Pay seller',Unclear:'Split equally'})[stage]);
 }
 $('resume').onclick=()=>guard(track);
 $('resume').hidden=!pending;
@@ -255,11 +224,6 @@ $('create').onsubmit=e=>{
   await send('m-'+user+'-'+nonce,'publish',[nonce,data.get('category'),title,brief,terms,Number(data.get('days'))],amount);
  });
 };
-$('lookup').onsubmit=e=>{e.preventDefault();guard(()=>open($('lookupId').value.trim().split('#').pop()))};
-for(const [id,d] of Object.entries(load('history',{})).reverse()){
- const a=el('a',d.title+' · '+d.stage,$('list'));a.href='#'+id;a.className='entry';a.onclick=e=>{e.preventDefault();guard(()=>open(id))};
-}
-if(!$('list').children.length)el('p','Your opened deals will appear here.',$('list'));
 function splitBar(parent,d){
  const pct=Number(BigInt(d.sellerPaid)*100n/BigInt(d.amount));
  const bar=el('div','',parent);bar.className='bar';
@@ -267,38 +231,27 @@ function splitBar(parent,d){
  const labels=el('div','',parent);labels.className='row shares';
  el('span','Seller '+pct+'%',labels);el('span','Buyer '+(100-pct)+'%',labels);
 }
-for(const [i,item] of cases.entries()){
- const card=el('a','',$('cards'));card.href='./?case='+item.name+'#'+item.key;
- card.className='case '+item.name;
- el('label','0'+(i+1)+'  /  '+item.tag.toUpperCase(),card);
- el('h3',item.title,card);
- el('p',item.summary,card);
- splitBar(card,item.deal);
- el('b','View case ↗',card);
-}
-$('demo').onclick=()=>$('cases').scrollIntoView({behavior:'smooth'});
-if(location.search==='?view=cases')$('cases').scrollIntoView();
 let rows=[],tab='Marketplace',loading=false;
 const active=d=>d.stage==='Open'&&Date.now()<d.deadline*1000;
 function draw(){
- const live=rows.filter(d=>d.stage!=='Closed');
- $('heading').textContent=tab;
- $('stats').replaceChildren();
- for(const [name,value] of [['Open',live.filter(active).length],['In progress',live.filter(d=>d.stage!=='Open').length],['Test GEN locked',gen(live.reduce((n,d)=>n+BigInt(d.amount),0n))],['Settled',rows.length-live.length]]){
-   const stat=el('div','',$('stats'));el('small',name,stat);el('b',value,stat);
- }
+ 
+ $('heading').textContent=tab==='Marketplace'?'Available tasks':tab;
  const panel=$('tasks');panel.replaceChildren();
  if(tab==='Marketplace'&&!rows.some(active))el('p','No open tasks right now. Post a new one or explore past tasks below.',panel);
- if(tab.startsWith('My')&&!user){el('p','Connect a wallet to see your tasks.',panel);return}
- const filtered=rows.filter(d=>tab==='My tasks'?d.seller===user:tab==='My listings'?d.buyer===user:tab==='Disputes'?['Disputed','Unclear'].includes(d.stage)||d.reason==='Consensus'||d.disputed:true);
+ if(tab.startsWith('My')&&!user){el('button','Connect wallet',panel).onclick=()=>guard(connect);return}
+ const filtered=rows.filter(d=>tab==='My tasks'?d.seller===user:tab==='My listings'?d.buyer===user:active(d));
  filtered.sort((a,b)=>Number(active(b))-Number(active(a)));
  for(const d of filtered){
   const card=el('a','',panel);card.href='./?task=1#'+d.key;card.className='task';
-  const l=el('div','',card);el('small',d.category+'  ·  '+d.days+'d delivery',l);el('strong',d.title,l);
+  el('span',d.category==='Tweet'?'✎':'文',card).className='symbol '+d.category;
+  const l=el('div','',card);
+  el('small',d.category+'  ·  '+d.days+(d.days===1?' day':' days')+' to deliver',l);
+  el('strong',d.title,l);
+  el('span',active(d)?'Claim by '+new Date(d.deadline*1000).toLocaleDateString():d.stage==='Open'?'Expired':d.stage==='Funded'?'In progress':d.stage,l);
   const r=el('div','',card);el('b',gen(d.amount)+' GEN',r);
-  el('small',active(d)?'Open →':d.stage==='Open'?'Expired':d.stage==='Funded'?'Claimed':d.stage,r);
+  el('small',active(d)&&user!==d.buyer?'View task →':'Details →',r);
  }
- if(!filtered.length)el('p','No matching tasks yet.',panel);
+ if(!filtered.length&&tab!=='Marketplace')el('p','No matching tasks yet.',panel);
 }
 async function refresh(){
  if(loading)return;
@@ -310,22 +263,15 @@ async function refresh(){
    found.push(...page.items);cursor=page.next;
   }while(cursor);
   rows=found;draw();
-  if(tab==='Disputes')await disputeHistory();
+
  }catch(e){$('tasks').textContent='StudioNet unavailable. Refresh to retry.'}
  finally{loading=false;$('refresh').disabled=false}
 }
 $('refresh').onclick=refresh;
-async function disputeHistory(){
- for(const d of rows.filter(x=>x.stage==='Closed' && x.disputed===undefined)){
-   if(tab!=='Disputes')break;
-   try{d.disputed=Boolean((await read(d.key)).objection);draw()}
-   catch{notify('Some dispute history is unavailable. Refresh to retry.');break}
- }
-}
 for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{
  tab=button.dataset.tab;
  for(const item of document.querySelectorAll('[data-tab]'))item.setAttribute('aria-pressed',String(button===item));
- draw();if(tab==='Disputes')disputeHistory();
+ draw();
 };
 for(const button of document.querySelectorAll('[data-type]'))button.onclick=()=>{
  $('new').click();
@@ -338,4 +284,4 @@ for(const button of document.querySelectorAll('[data-type]'))button.onclick=()=>
 };
 if(!key)refresh();
 if(key)guard(()=>open(key));
-for(const id of ['demo','new','wallet','lookupId','openDeal'])$(id).disabled=false;
+for(const id of ['new','wallet'])$(id).disabled=false;
