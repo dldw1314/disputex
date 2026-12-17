@@ -5,6 +5,7 @@ with sync_playwright() as pw:
  t=b.new_page(device_scale_factor=0.6)
  t.on('pageerror',lambda e:print(e))
  t.set_default_timeout(20000)
+ t.add_init_script("window.ethereum={isMetaMask:true,request:async({method})=>method==='eth_chainId'?61999:['0x'+'1'.repeat(40)]}")
  url=os.environ.get('DX_URL','http://127.0.0.1:8793/')
  t.goto(url)
  t.wait_for_selector('.task')
@@ -16,9 +17,14 @@ with sync_playwright() as pw:
  t.click('.task')
  t.wait_for_selector('#detail article')
  print(t.inner_text('#content')[-140:])
+ assert not t.is_visible('dialog')
+ t.click('button:has-text("Connect to claim")')
+ t.click('dialog button:has-text("Cancel")')
+ assert t.is_visible('#detail article')
  for kind in ['Tweet','Translation']:
   t.goto(url)
   t.click('#new')
+  if kind=='Tweet':t.click('dialog button:has-text("MetaMask")')
   t.click('[data-type='+kind+']')
   assert t.input_value('select')==kind
   assert t.input_value('[name=amount]')

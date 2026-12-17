@@ -44,6 +44,7 @@ function disconnect(){
  provider?.removeListener?.('disconnect',disconnect);
  provider=user=null;
  $('wallet').textContent='Connect wallet';
+ if(!$('create').hidden){$('create').hidden=true;$('home').hidden=false;}
  if(deal)render();else draw();
 }
 window.addEventListener('eip6963:announceProvider',e=>{
@@ -78,6 +79,7 @@ function disconnectLocal(){
  provider?.removeListener?.('disconnect',disconnect);
  provider=user=null;
  $('wallet').textContent='Connect wallet';
+ if(!$('create').hidden){$('create').hidden=true;$('home').hidden=false;}
  if(deal)render();else draw();
 }
 async function connect(){
@@ -217,7 +219,7 @@ function render(){
   el('p','Claim for 24 hours. After expiry another wallet can take over. Verification pays the full reward when finalized. Test fees apply.',box);
   if(tweet)el('p','Your X handle, public post and wallet will be linked publicly. Use a new public post, not a reply. If X cannot be read, retry later.',box);
   else el('pre','Accepted wording: '+(d.required||'我们的团队测试了12份 GenLayer 合约，并完成了3次审查。'),box);
-  if(!user){el('button','Connect wallet').onclick=()=>guard(connect);return}
+  if(!user){el('button',stage==='Open'||late?'Connect to claim':'Connect wallet').onclick=()=>guard(connect);return}
   const take=stage==='Open'||late;
   if(!take&&!seller){el('p','Already claimed by another wallet.');return}
   let input;
@@ -284,7 +286,14 @@ function render(){
 }
 $('resume').onclick=()=>guard(track);
 $('resume').hidden=!pending;
-$('new').onclick=()=>{$('create').reset();window.scrollTo(0,0);$('home').hidden=true;$('create').hidden=false};
+$('new').onclick=()=>guard(async()=>{
+ await connect();
+ if(!user)return;
+ $('create').reset();
+ window.scrollTo(0,0);
+ $('home').hidden=true;
+ $('create').hidden=false;
+});
 $('create').onsubmit=e=>{
  e.preventDefault();
  const data=new FormData(e.target);
@@ -352,7 +361,7 @@ for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{
  draw();
 };
 for(const button of document.querySelectorAll('[data-type]'))button.onclick=()=>{
- $('new').click();
+ $('create').reset();
  const f=$('create').elements,tweet=button.dataset.type==='Tweet';
  f.category.value=button.dataset.type;
  f.title.value=tweet?'Write a GenLayer tweet':'Translate a product update';
