@@ -1,4 +1,8 @@
-# Contract rules
+# Marketplace
+
+market.py uses publish(nonce, category, title, brief, criteria, days) with the reward as transaction value. Category must be Tweet or Translation. A public key starts with m- followed by the original key format. listings(0) returns the newest 20 summaries and a next cursor (zero ends pagination). act(key, "take", "") claims an open task. A publisher can only cancel before claim. The brief and category are included in the arbitration input. Delivery and later stages follow the original rules below.
+
+# Legacy contract rules
 
 GenVM v0.4. Read get_deal(key) for a JSON string or an empty string. The key combines the lowercase buyer address, a hyphen and a unique 32-character lowercase hex nonce. All writes are public.
 

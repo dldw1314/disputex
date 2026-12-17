@@ -4,6 +4,8 @@ import {assertStudioSigner,switchToStudio,walletAddress} from './wallet.mjs';
 const $=id=>document.getElementById(id);
 import config from '../dist/network.json';
 const {address,cases=[]}=config;
+import market from '../dist/market.json';
+const target=id=>id.startsWith('m-')?market.address:address;
 const client=createClient({chain:studionet});
 const providers=new Map();
 let provider,user,busy=false,deal,key=location.hash.slice(1);
@@ -14,10 +16,11 @@ const load=(name,fallback)=>{
 };
 const save=(name,v)=>localStorage.setItem(prefix+name,JSON.stringify(v));
 let pending=load('pending',null);
-if(pending && (!/^0x[a-f0-9]{64}$/i.test(pending.hash)||!/^0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(pending.id)))pending=null;
+if(pending && (!/^0x[a-f0-9]{64}$/i.test(pending.hash)||!/^(?:m-)?0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(pending.id)))pending=null;
 const gen=x=>(BigInt(x)/10n**18n)+'.'+(BigInt(x)%10n**18n).toString().padStart(18,'0').replace(/0+$/,'').padEnd(1,'0');
 const policy='Public text only. No attachments or external links are reviewed. Accept and fund within 7 days of creation. The seller has the agreed delivery window from funding. No delivery by then allows a refund. After delivery, the buyer has 48 hours to dispute before the seller can claim payment. The seller has 48 hours to respond. Once they reply or time expires, either party can request GenLayer review. Each passed requirement earns an equal share. If unclear, either party can trigger a 50/50 split after 7 days. If arbitration stalls, the same option opens 7 days after the reply window. Timeouts require a transaction. Test network fees apply.';
-$('policy').textContent=policy;
+const marketPolicy=policy.replace('Accept and fund within 7 days of creation.','Claims close after 7 days. The publisher can cancel an unclaimed listing even after expiry.').replace('from funding','from claim');
+$('policy').textContent=marketPolicy;
 function el(tag,text,parent=$('content')){
  const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;
 }
@@ -36,7 +39,7 @@ function disconnect(){
  provider?.removeListener?.('disconnect',disconnect);
  provider=user=null;
  $('wallet').textContent='Connect wallet';
- if(deal)render();
+ if(deal)render();else draw();
 }
 window.addEventListener('eip6963:announceProvider',e=>{
  if(e.detail?.provider?.request)providers.set(e.detail.provider,e.detail.info.name);
@@ -65,7 +68,7 @@ async function connect(){
  user=account.toLowerCase();provider=p;
  p.on?.('accountsChanged',disconnect);p.on?.('disconnect',disconnect);
  $('wallet').textContent=user.slice(0,6)+'…'+user.slice(-4)+' · Disconnect';
- if(deal)render();
+ if(deal)render();else draw();
  notify('');
 }
 $('wallet').onclick=()=>guard(user?disconnect:connect);
@@ -75,12 +78,12 @@ function remember(id,d){
  save('history',rows);
 }
 async function read(id){
- const raw=await client.readContract({address,functionName:'get_deal',args:[id]});
+ const raw=await client.readContract({address:target(id),functionName:'get_deal',args:[id]});
  if(!raw)throw Error('Deal not found. Check the link or try again.');
  return JSON.parse(raw);
 }
 async function open(id){
- if(!/^0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(id))throw Error('Invalid deal ID.');
+ if(!/^(?:m-)?0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(id))throw Error('Invalid deal ID.');
  const example=cases.find(c=>c.key===id);
  let d;
  try{d=await read(id);notify('')}
@@ -117,7 +120,7 @@ async function send(id,functionName,args,value=0n){
  notify('Estimating StudioNet fees…');
  const {distribution,feeValue,messageAllocations}=await writer.estimateTransactionFees();
  const fees={distribution,feeValue,messageAllocations};
- const call={address,functionName,args,value,fees};
+ const call={address:target(id),functionName,args,value,fees};
  try{await writer.simulateWriteContract(call)}
  catch(e){throw Error('Preview failed. Refresh the deal and check your role and test balance. No transaction sent.')}
  await assertStudioSigner(p,account);
@@ -153,8 +156,9 @@ function render(){
  const box=el('article','');
  el('label',stage+' · '+gen(d.amount)+' test GEN',box);
  if(example)el('h2',d.title,box);
- for(const role of ['buyer','seller'])el('pre',role.toUpperCase()+'   '+d[role],box);
- el('p',d.days+' days to deliver after funding'+(['Closed','Cancelled'].includes(stage)?'':' · Stage deadline '+new Date(d.deadline*1000).toLocaleString()),box);
+ if(d.brief){el('label',d.category+' · Task brief',box);el('pre',d.brief,box)}
+ for(const role of ['buyer','seller'])el('pre',role.toUpperCase()+'   '+(d[role]||'Unassigned'),box);
+ el('p',d.days+(d.category?' days after claim':' days to deliver after funding')+(['Closed','Cancelled'].includes(stage)?'':' · Stage deadline '+new Date(d.deadline*1000).toLocaleString()),box);
  el('h3','Requirements · equal shares',box);
  d.criteria.forEach((c,i)=>{
   const grade=d.grades?.[i];
@@ -190,9 +194,10 @@ function render(){
    }
    return;
  }
- const events=['Agreement created'];
- if(!['Offered','Cancelled'].includes(stage))events.push(names.accept);
- if(!['Offered','Accepted','Cancelled'].includes(stage))events.push(names.fund);
+ const events=d.category?['Published & funded']:['Agreement created'];
+ if(d.category && d.seller)events.push('Task claimed');
+ if(!d.category&&!['Offered','Cancelled'].includes(stage))events.push(names.accept);
+ if(!d.category&&!['Offered','Accepted','Cancelled'].includes(stage))events.push(names.fund);
  if(d.delivery)events.push(names.deliver);
  if(d.objection)events.push(names.dispute);
  if(d.reply)events.push(names.reply);
@@ -200,9 +205,11 @@ function render(){
  if(d.reason)events.push('Settled · '+d.reason);
  if(stage==='Cancelled')events.push('Cancelled');
  events.forEach(x=>el('div','✓　'+x,timeline));
- el('p',policy,box);
+ el('p',d.category?marketPolicy:policy,box);
  if(['Closed','Cancelled'].includes(stage))return;
 
+ if(stage==='Open'&&!buyer&&!late){const take=el('button',user?'Claim task':'Connect to claim');take.className='primary';take.onclick=()=>guard(async()=>{if(!user){await connect();return}if(confirm('Accept the public task terms and start the delivery window?'))await send(key,'act',[key,'take',''])});return}
+ if(stage==='Open'&&late&&!buyer){el('p','This listing has expired.');return}
  if(!buyer&&!seller){el('p','Connect a party wallet to take action.');return}
  let input;
  function action(name,label,description){
@@ -215,6 +222,7 @@ function render(){
    await send(key,name==='fund'?'fund':'act',name==='fund'?[key]:[key,name,text],name==='fund'?BigInt(d.amount):0n);
   });
  }
+ if(stage==='Open'&&buyer)action('cancel','Cancel & refund');
  if(stage==='Offered'&&seller&&!late)action('accept','Accept terms');
  if(stage==='Accepted'&&buyer&&!late)action('fund','Fund '+gen(d.amount)+' test GEN');
  if(['Offered','Accepted'].includes(stage))action('cancel','Cancel deal');
@@ -231,19 +239,20 @@ function render(){
 }
 $('resume').onclick=()=>guard(track);
 $('resume').hidden=!pending;
-$('new').onclick=()=>{$('home').hidden=true;$('create').hidden=false};
+$('new').onclick=()=>{$('create').reset();window.scrollTo(0,0);$('home').hidden=true;$('create').hidden=false};
 $('create').onsubmit=e=>{
  e.preventDefault();
  const data=new FormData(e.target);
  guard(async()=>{
   const terms=data.get('terms').split('\n').map(x=>x.trim()).filter(Boolean);
   if(!terms.length||terms.length>5||terms.some(t=>t.length<3||t.length>240)||new Set(terms.map(x=>x.toLowerCase())).size!==terms.length)throw Error('Enter 1–5 distinct requirements of 3–240 characters.');
-  if(!data.get('title').trim()||/^0x0{40}$/.test(data.get('seller')))throw Error('Enter a title and a valid seller.');
+  const brief=data.get('brief').trim(),title=data.get('title').trim();
+  if(!title||brief.length<3)throw Error('Add a title and a complete brief.');
   await connect();
   const nonce=crypto.randomUUID().replaceAll('-','');
   const amount=BigInt(Math.round(Number(data.get('amount'))*10000))*10n**14n;
-  if(data.get('seller').toLowerCase()===user)throw Error('Choose a different seller wallet.');
-  await send(user+'-'+nonce,'create',[nonce,data.get('seller'),amount,data.get('title').trim(),terms,Number(data.get('days'))]);
+  if(!confirm('Publish publicly and lock '+gen(amount)+' test GEN?'))return;
+  await send('m-'+user+'-'+nonce,'publish',[nonce,data.get('category'),title,brief,terms,Number(data.get('days'))],amount);
  });
 };
 $('lookup').onsubmit=e=>{e.preventDefault();guard(()=>open($('lookupId').value.trim().split('#').pop()))};
@@ -269,5 +278,64 @@ for(const [i,item] of cases.entries()){
 }
 $('demo').onclick=()=>$('cases').scrollIntoView({behavior:'smooth'});
 if(location.search==='?view=cases')$('cases').scrollIntoView();
+let rows=[],tab='Marketplace',loading=false;
+const active=d=>d.stage==='Open'&&Date.now()<d.deadline*1000;
+function draw(){
+ const live=rows.filter(d=>d.stage!=='Closed');
+ $('heading').textContent=tab;
+ $('stats').replaceChildren();
+ for(const [name,value] of [['Open',live.filter(active).length],['In progress',live.filter(d=>d.stage!=='Open').length],['Test GEN locked',gen(live.reduce((n,d)=>n+BigInt(d.amount),0n))],['Settled',rows.length-live.length]]){
+   const stat=el('div','',$('stats'));el('small',name,stat);el('b',value,stat);
+ }
+ const panel=$('tasks');panel.replaceChildren();
+ if(tab==='Marketplace'&&!rows.some(active))el('p','No open tasks right now. Post a new one or explore past tasks below.',panel);
+ if(tab.startsWith('My')&&!user){el('p','Connect a wallet to see your tasks.',panel);return}
+ const filtered=rows.filter(d=>tab==='My tasks'?d.seller===user:tab==='My listings'?d.buyer===user:tab==='Disputes'?['Disputed','Unclear'].includes(d.stage)||d.reason==='Consensus'||d.disputed:true);
+ filtered.sort((a,b)=>Number(active(b))-Number(active(a)));
+ for(const d of filtered){
+  const card=el('a','',panel);card.href='./?task=1#'+d.key;card.className='task';
+  const l=el('div','',card);el('small',d.category+'  ·  '+d.days+'d delivery',l);el('strong',d.title,l);
+  const r=el('div','',card);el('b',gen(d.amount)+' GEN',r);
+  el('small',active(d)?'Open →':d.stage==='Open'?'Expired':d.stage==='Funded'?'Claimed':d.stage,r);
+ }
+ if(!filtered.length)el('p','No matching tasks yet.',panel);
+}
+async function refresh(){
+ if(loading)return;
+ loading=true;$('refresh').disabled=true;
+ try{
+  let cursor=0;const found=[];
+  do{
+   const page=JSON.parse(await client.readContract({address:market.address,functionName:'listings',args:[cursor]}));
+   found.push(...page.items);cursor=page.next;
+  }while(cursor);
+  rows=found;draw();
+  if(tab==='Disputes')await disputeHistory();
+ }catch(e){$('tasks').textContent='StudioNet unavailable. Refresh to retry.'}
+ finally{loading=false;$('refresh').disabled=false}
+}
+$('refresh').onclick=refresh;
+async function disputeHistory(){
+ for(const d of rows.filter(x=>x.stage==='Closed' && x.disputed===undefined)){
+   if(tab!=='Disputes')break;
+   try{d.disputed=Boolean((await read(d.key)).objection);draw()}
+   catch{notify('Some dispute history is unavailable. Refresh to retry.');break}
+ }
+}
+for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{
+ tab=button.dataset.tab;
+ for(const item of document.querySelectorAll('[data-tab]'))item.setAttribute('aria-pressed',String(button===item));
+ draw();if(tab==='Disputes')disputeHistory();
+};
+for(const button of document.querySelectorAll('[data-type]'))button.onclick=()=>{
+ $('new').click();
+ const f=$('create').elements,tweet=button.dataset.type==='Tweet';
+ f.category.value=button.dataset.type;
+ f.title.value=tweet?'Write a GenLayer tweet':'Translate a product update';
+ f.brief.value=tweet?'Write one English promotional tweet introducing GenLayer Intelligent Contracts. Submit the draft only.':'Translate into Simplified Chinese: GenLayer supports 12 languages and connects 3 communities.';
+ f.terms.value=(tweet?['Write in English.','Include @GenLayer.','Include #GenLayer.','Use at most 280 characters.','Describe Intelligent Contracts.']:['Use Simplified Chinese.','Keep GenLayer unchanged.','Keep all numbers.','Translate every clause.']).join('\n');
+ f.amount.value=tweet?'0.05':'0.10';f.days.value=tweet?1:3;
+};
+if(!key)refresh();
 if(key)guard(()=>open(key));
 for(const id of ['demo','new','wallet','lookupId','openDeal'])$(id).disabled=false;

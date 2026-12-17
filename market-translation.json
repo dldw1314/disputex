@@ -1,0 +1,65 @@
+{
+  "key": "m-0x6b0efcbca6bcbf866380840b72765d95a401b921-0897d0b273f84c09a8946d1cfb774184",
+  "address": "0x46c9bc78280a2c9335759aaD60b6ed87ebD1eAF6",
+  "steps": [
+    {
+      "action": "publish",
+      "tx": "0xe41fe69cf65e0b18d5480de080e3e51670f61e9b9d0b237064d371ee7653c71a",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "take",
+      "tx": "0x4e4b149c4fa234e39f95c204a00b3e40d804ff2f726ef1f7eea649047fa42f3a",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "deliver",
+      "tx": "0xf770f6645670512e8afec54355b5f1297533a071e509f12dcc37bd88aaf4e81c",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "approve",
+      "tx": "0xc278c5ab40e9a4bb59d71aae5764d374d430efc15c3d2082ea70c31c6f7bf34d",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "deal": {
+    "key": "m-0x6b0efcbca6bcbf866380840b72765d95a401b921-0897d0b273f84c09a8946d1cfb774184",
+    "category": "Translation",
+    "brief": "Translate into Simplified Chinese: GenLayer supports 12 languages.",
+    "buyer": "0x6b0efcbca6bcbf866380840b72765d95a401b921",
+    "seller": "0x52148dd816ba96050773f1bb62ecc22158c671a2",
+    "title": "Translate a product update",
+    "criteria": [
+      "Use Simplified Chinese.",
+      "Keep the number 12."
+    ],
+    "amount": "1000000000000000",
+    "days": 3,
+    "stage": "Closed",
+    "created": 1797501389,
+    "deadline": 1797674222,
+    "delivery": "GenLayer \u652f\u6301 12 \u79cd\u8bed\u8a00\u3002",
+    "reason": "Buyer approval",
+    "sellerPaid": "1000000000000000",
+    "buyerRefund": "0",
+    "closed": 1797501439
+  },
+  "passed": true
+}

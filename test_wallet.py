@@ -3,7 +3,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
-    b=pw.chromium.launch(channel='msedge')
+    b=pw.chromium.launch(channel='chrome')
     t=b.new_page()
     t.set_default_timeout(12000)
     t.add_init_script("""window.events={};window.calls=[];
@@ -25,7 +25,8 @@ with sync_playwright() as pw:
     assert 'Connect wallet' in t.inner_text('#wallet')
     t.click('#new')
     t.fill('[name=title]','Example')
-    t.fill('[name=seller]','0x'+'2'*40)
+    t.fill('[name=brief]','Sample public text')
+    t.on('dialog',lambda d:d.accept())
     t.fill('[name=terms]','One\nOne')
     t.click('#create button')
     assert 'distinct' in t.inner_text('#status')
@@ -43,3 +44,4 @@ with sync_playwright() as pw:
     assert 'Finalized' in t.inner_text('#status')
     assert not t.evaluate("calls.includes('eth_sendTransaction')")
     print('PASS: cancellation, account change, validation, rejected signature, receipt recovery')
+

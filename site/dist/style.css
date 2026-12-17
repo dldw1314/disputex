@@ -30,3 +30,21 @@ aside h3{border-top:1px solid #31495d;padding-top:11px;margin-top:12px}
 :focus-visible{outline:3px solid #89bdff;outline-offset:3px}
 #content{overflow-wrap:anywhere}
 @media(max-width:540px){.hero{padding-top:20px}.hero h1{font-size:clamp(29px,8vw,36px)}header{gap:6px}header a{gap:6px}#wallet{font-size:12px;padding:8px}.case p{margin-bottom:10px}#content>button{width:100%}}
+.market{display:grid;grid-template-columns:175px minmax(0,1fr);gap:44px;padding:42px 0}
+nav button,nav small{display:block;width:100%;background:none;border:0;text-align:left;color:#adc0d6;padding:12px 14px}
+nav small{font-size:11px;letter-spacing:2px}
+nav button[aria-pressed=true],nav button:hover{color:#a3f4d4;background:#163839}
+.board h1{font-size:clamp(31px,4vw,43px);margin:0}
+.board p{margin:10px 0 24px}
+#stats,.templates{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 22px}
+#stats div,.templates button{background:linear-gradient(125deg,#182f47,#132238);border:1px solid #304359;border-radius:13px;padding:16px;overflow-wrap:anywhere}
+#stats b,.templates small,.task strong,.task small{display:block}
+#stats b{font-size:23px}#stats small,.task div:first-child small{color:#a7bad1}
+.templates{grid-template-columns:1fr 1fr}.templates button{text-align:left}.templates button:hover{border-color:#a3f4d4}
+.templates small{letter-spacing:1px;margin-bottom:6px}
+.task{display:flex;justify-content:space-between;align-items:center;padding:16px 10px;gap:12px;border-bottom:1px solid #304359;color:white}
+.task:hover{background:#142c40}.task div:first-child{min-width:0;overflow-wrap:anywhere}.task div:last-child{text-align:right;flex:none}.task b{color:#a3f4d4}
+#tasks{margin:10px 0 24px;max-height:480px;overflow:auto}
+select{display:block;background:#0b1625;color:white;padding:12px;border:1px solid #354962;border-radius:10px;width:100%;margin:6px 0 16px}
+@media(max-width:850px){.market{display:block;padding:18px 0}nav{display:flex;overflow:auto;gap:6px;margin-bottom:22px}nav button{white-space:nowrap;width:auto}nav small{display:none}#stats{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){.templates{grid-template-columns:1fr}.board h1{font-size:28px}.task{font-size:13px}.board .row{gap:6px}}

@@ -1,0 +1,46 @@
+{
+  "key": "m-0xb9bc0ec9053162c7681c38fa76c68e9e6cff6601-64c5d65791f1405bb01e11ff349fd57b",
+  "address": "0x46c9bc78280a2c9335759aaD60b6ed87ebD1eAF6",
+  "steps": [
+    {
+      "action": "publish",
+      "tx": "0x10c073824cae3ba0f4be9ac57b1bac997e8dd317f8dfd76176914a0e592eff7e",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "cancel",
+      "tx": "0x02bc5cb030484a8f7ff642c343f569469b7a915f8c52b86a4f05992818a71740",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "deal": {
+    "key": "m-0xb9bc0ec9053162c7681c38fa76c68e9e6cff6601-64c5d65791f1405bb01e11ff349fd57b",
+    "category": "Tweet",
+    "brief": "Write an English post about GenLayer smart contracts.",
+    "buyer": "0xb9bc0ec9053162c7681c38fa76c68e9e6cff6601",
+    "seller": "",
+    "title": "Write a GenLayer tweet",
+    "criteria": [
+      "Include @GenLayer.",
+      "Include the exact hashtag #GenLayer."
+    ],
+    "amount": "1000000000000000",
+    "days": 3,
+    "stage": "Closed",
+    "created": 1797501497,
+    "deadline": 1798106297,
+    "reason": "Listing cancelled",
+    "sellerPaid": "0",
+    "buyerRefund": "1000000000000000",
+    "closed": 1797501514
+  },
+  "passed": true
+}

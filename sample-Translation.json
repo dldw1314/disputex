@@ -1,0 +1,8 @@
+{
+  "key": "m-0x7df2d5d1ed7446a1fc4ec233b26364cc57a6e073-4eda7ef2382d43a99e140973d218f1f4",
+  "tx": "0x15c24af641c52e0fcb8a526c0661ddafb81a0a65e213f1acb0ef972e0ca4ba1a",
+  "lifecycle": {
+    "state": "finalized",
+    "outcome": "accepted"
+  }
+}

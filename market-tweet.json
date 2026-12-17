@@ -1,0 +1,86 @@
+{
+  "key": "m-0x9beda605f2db848d4d54b5069481756c6bb2bc6b-dce16a68e9b949ceab24707354ba47ff",
+  "address": "0x46c9bc78280a2c9335759aaD60b6ed87ebD1eAF6",
+  "steps": [
+    {
+      "action": "publish",
+      "tx": "0x649f415f9cf52b0f938370caedd62c56164c18cbceb6bdd8fd52812e027b897e",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "take",
+      "tx": "0x6cc7ee0d0e6efc5473d840412557aedea6a689eaec99738857e69eea1c0ab98d",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "deliver",
+      "tx": "0x9800ad5fccd43ee9db61b07905448b691c45dadc48a205ce89fa9f8e18e06d5b",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "dispute",
+      "tx": "0x47b33ff7fb11d354172ba2e9074beaa14f944c59618cd39f1db1363bf7d473e5",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "reply",
+      "tx": "0x30256f457c7ccac075d4c99fd71cb2f77404d22865569169587c8dbc68017adc",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    },
+    {
+      "action": "resolve",
+      "tx": "0xede8017d1ab6e3342703dc5a19a45c6e3e60cf4a181c62184fe1422a97290778",
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "execution": "FINISHED_WITH_RETURN"
+    }
+  ],
+  "deal": {
+    "key": "m-0x9beda605f2db848d4d54b5069481756c6bb2bc6b-dce16a68e9b949ceab24707354ba47ff",
+    "category": "Tweet",
+    "brief": "Write an English post about GenLayer smart contracts.",
+    "buyer": "0x9beda605f2db848d4d54b5069481756c6bb2bc6b",
+    "seller": "0xfff4f565142f24863e3aecc903526106143ed973",
+    "title": "Write a GenLayer tweet",
+    "criteria": [
+      "Include @GenLayer.",
+      "Include the exact hashtag #GenLayer."
+    ],
+    "amount": "1000000000000000",
+    "days": 3,
+    "stage": "Closed",
+    "created": 1797501387,
+    "deadline": 1797674239,
+    "delivery": "Discover intelligent contracts with @GenLayer.",
+    "objection": "The hashtag is missing.",
+    "reply": "I included the handle only.",
+    "grades": "PF",
+    "reason": "Consensus",
+    "sellerPaid": "500000000000000",
+    "buyerRefund": "500000000000000",
+    "closed": 1797501472
+  },
+  "passed": true
+}
