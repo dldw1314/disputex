@@ -5,7 +5,8 @@ const $=id=>document.getElementById(id);
 import config from '../dist/network.json';
 const {address}=config;
 import market from '../dist/market.json';
-const target=id=>id.startsWith('m-')?market.address:address;
+const automatic=id=>/^(x-(tweet|translation)|y-[1-4])$/.test(id);
+const target=id=>automatic(id)?market.auto[id[0]]:id.startsWith('m-')?market.address:address;
 const client=createClient({chain:studionet});
 const providers=new Map();
 let provider,user,busy=false,deal,key=location.hash.slice(1);
@@ -16,7 +17,7 @@ const load=(name,fallback)=>{
 };
 const save=(name,v)=>localStorage.setItem(prefix+name,JSON.stringify(v));
 let pending=load('pending',null);
-if(pending && (!/^0x[a-f0-9]{64}$/i.test(pending.hash)||!/^(?:m-)?0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(pending.id)))pending=null;
+if(pending && (!/^0x[a-f0-9]{64}$/i.test(pending.hash)||!automatic(pending.id)&&!/^(?:m-)?0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(pending.id)))pending=null;
 const gen=x=>(BigInt(x)/10n**18n)+'.'+(BigInt(x)%10n**18n).toString().padStart(18,'0').replace(/0+$/,'').padEnd(1,'0');
 const policy='Public text only. No attachments or external links are reviewed. Accept and fund within 7 days of creation. The seller has the agreed delivery window from funding. No delivery by then allows a refund. After delivery, the buyer has 48 hours to dispute before the seller can claim payment. The seller has 48 hours to respond. Once they reply or time expires, either party can request GenLayer review. Each passed requirement earns an equal share. If unclear, either party can trigger a 50/50 split after 7 days. If arbitration stalls, the same option opens 7 days after the reply window. Timeouts require a transaction. Test network fees apply.';
 const marketPolicy=policy.replace('Accept and fund within 7 days of creation.','Claims close after 7 days. The publisher can cancel an unclaimed listing even after expiry.').replace('from funding','from claim');
@@ -34,7 +35,11 @@ async function guard(fn){
  try{await fn()}catch(e){notify(e.shortMessage||e.message||'Request failed')}
  finally{busy=false;$('resume').hidden=!pending}
 }
+const identities=new Map();
+let epoch=0;
 function disconnect(){
+ epoch++;
+ try{localStorage.removeItem(prefix+'session')}catch{}
  provider?.removeListener?.('accountsChanged',disconnect);
  provider?.removeListener?.('disconnect',disconnect);
  provider=user=null;
@@ -42,17 +47,46 @@ function disconnect(){
  if(deal)render();else draw();
 }
 window.addEventListener('eip6963:announceProvider',e=>{
- if(e.detail?.provider?.request)providers.set(e.detail.provider,e.detail.info.name);
+ if(e.detail?.provider?.request){
+  providers.set(e.detail.provider,e.detail.info.name);
+  identities.set(e.detail.provider,e.detail.info.rdns||e.detail.info.name);
+  if(!user&&!busy)restore();
+ }
 });
-async function connect(){
- if(user)return;
- window.dispatchEvent(new Event('eip6963:requestProvider'));
- const dialog=$('picker'),list=dialog.querySelector('div');
- list.replaceChildren();
+function choicesForPage(){
  const choices=new Map(providers);
  if(!choices.size)for(const p of window.ethereum?.providers||[window.ethereum]){
   if(p?.request)choices.set(p,p.isRabby?'Rabby':p.isMetaMask?'MetaMask':'Browser wallet');
  }
+ return choices;
+}
+async function restore(){
+ const saved=load('session',null),start=epoch;
+ if(!saved||user)return;
+ const matches=[...choicesForPage()].filter(([p,name])=>(identities.get(p)||name)===saved.wallet);
+ if(matches.length!==1)return;
+ const p=matches[0][0];
+ try{
+  const account=walletAddress(await p.request({method:'eth_accounts'}));
+  if(!user&&start===epoch&&account?.toLowerCase()===saved.account)attach(p,account);
+ }catch{}
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+window.addEventListener('storage',e=>{if(e.key===prefix+'session'&&user&&load('session',null)?.account!==user)disconnectLocal()});
+function disconnectLocal(){
+ provider?.removeListener?.('accountsChanged',disconnect);
+ provider?.removeListener?.('disconnect',disconnect);
+ provider=user=null;
+ $('wallet').textContent='Connect wallet';
+ if(deal)render();else draw();
+}
+async function connect(){
+ epoch++;
+ if(user)return;
+ window.dispatchEvent(new Event('eip6963:requestProvider'));
+ const dialog=$('picker'),list=dialog.querySelector('div');
+ list.replaceChildren();
+ const choices=choicesForPage();
  if(!choices.size)throw Error('Install a browser wallet to continue.');
  const p=await new Promise((resolve,reject)=>{
    let selected;
@@ -65,11 +99,15 @@ async function connect(){
  if(!account)throw Error('Select an account.');
  await switchToStudio(p);
  await assertStudioSigner(p,account);
+ try{save('session',{account:account.toLowerCase(),wallet:identities.get(p)||choices.get(p)})}catch{}
+ attach(p,account);
+ notify('');
+}
+function attach(p,account){
  user=account.toLowerCase();provider=p;
  p.on?.('accountsChanged',disconnect);p.on?.('disconnect',disconnect);
  $('wallet').textContent=user.slice(0,6)+'…'+user.slice(-4)+' · Disconnect';
  if(deal)render();else draw();
- notify('');
 }
 $('wallet').onclick=()=>guard(user?disconnect:connect);
 async function read(id){
@@ -78,7 +116,7 @@ async function read(id){
  return JSON.parse(raw);
 }
 async function open(id){
- if(!/^(?:m-)?0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(id))throw Error('Invalid deal ID.');
+ if(!automatic(id)&&!/^(?:m-)?0x[a-f0-9]{40}-[a-f0-9]{32}$/.test(id))throw Error('Invalid deal ID.');
  key=id;deal=await read(id);
  history.replaceState(null,'','#'+id);
  $('home').hidden=$('create').hidden=true;$('detail').hidden=false;
@@ -109,7 +147,7 @@ async function send(id,functionName,args,value=0n){
  const fees={distribution,feeValue,messageAllocations};
  const call={address:target(id),functionName,args,value,fees};
  try{await writer.simulateWriteContract(call)}
- catch(e){throw Error('Preview failed. Refresh the deal and check your role and test balance. No transaction sent.')}
+ catch(e){throw Error(automatic(id)?'Check your submission, handle, task code and public post availability. No transaction sent.':'Preview failed. Refresh the deal and check your role and test balance. No transaction sent.')}
  await assertStudioSigner(p,account);
  if(user!==account || provider!==p)throw Error('Wallet changed.');
  notify('Review the transaction in your wallet.');
@@ -136,7 +174,7 @@ function render(){
  if(d.brief){el('label',d.category+' · Task brief',box);el('pre',d.brief,box)}
  for(const role of ['buyer','seller'])el('pre',role.toUpperCase()+'   '+(d[role]||'Unassigned'),box);
  el('p',d.days+(d.category?' days after claim':' days to deliver after funding')+(['Closed','Cancelled'].includes(stage)?'':' · Stage deadline '+new Date(d.deadline*1000).toLocaleString()),box);
- el('h3','Requirements · equal shares',box);
+ el('h3',automatic(key)?'Auto-check · All requirements must pass':'Requirements · equal shares',box);
  d.criteria.forEach((c,i)=>{
   const grade=d.grades?.[i];
   const line=el('div','',box);line.className='criterion '+(grade||'');
@@ -172,6 +210,44 @@ function render(){
  if(d.reason)events.push('Settled · '+d.reason);
  if(stage==='Cancelled')events.push('Cancelled');
  events.forEach(x=>el('div','✓　'+x,timeline));
+ if(automatic(key)){
+  const tweet=d.category==='Tweet';
+  if(d.post)el('pre',d.post,box);
+  if(stage==='Closed')return;
+  el('p','Claim for 24 hours. After expiry another wallet can take over. Verification pays the full reward when finalized. Test fees apply.',box);
+  if(tweet)el('p','Your X handle, public post and wallet will be linked publicly. Use a new public post, not a reply. If X cannot be read, retry later.',box);
+  else el('pre','Accepted wording: '+(d.required||'我们的团队测试了12份 GenLayer 合约，并完成了3次审查。'),box);
+  if(!user){el('button','Connect wallet').onclick=()=>guard(connect);return}
+  const take=stage==='Open'||late;
+  if(!take&&!seller){el('p','Already claimed by another wallet.');return}
+  let input;
+  if(!take||tweet){
+   if(!take&&tweet){
+    el('label','Post as @'+d.handle+' · Include this exact code',box);
+    el('pre',d.code,box);
+    const example=key==='x-tweet'?'Explore Intelligent Contracts with @GenLayer #GenLayer ':d.required+' ';
+    el('p','Required text: '+example+d.code,box);
+   }
+   input=el('textarea','');
+   input.placeholder=take?'Your X handle, e.g. @name':tweet?'Paste the public X post URL':'Enter your Chinese translation';
+   input.maxLength=240;input.setAttribute('aria-label',input.placeholder);
+  }
+  const button=el('button',take?'Claim task':'Verify & collect reward');
+  button.className='primary';
+  button.onclick=()=>guard(async()=>{
+   let text=input?.value.trim()||'';
+   if(tweet&&take){
+    text=text.replace(/^@/,'').toLowerCase();
+    if(!/^[a-z0-9_]{1,15}$/.test(text))throw Error('Enter your X handle.');
+   }else if(!take&&tweet){
+    const match=text.match(/^https:\/\/(?:www\.)?(?:x|twitter)\.com\/(\w+)\/status\/(\d{15,20})(?:[?#].*)?$/i);
+    if(!match||match[1].toLowerCase()!==d.handle)throw Error('Use a public post from @'+d.handle+'.');
+    text='https://x.com/'+d.handle+'/status/'+match[2];
+   }else if(!take&&!text)throw Error('Enter your translation first.');
+   if(confirm(take?'Claim this public task for 24 hours?':'Verify this public submission on StudioNet?'))await send(key,'act',[key,take?'take':'deliver',text]);
+  });
+  return;
+ }
  const rules=el('details','',box);el('summary','Settlement rules',rules);el('p',d.category?marketPolicy:policy,rules);
  if(stage==='Review'&&seller)el('p',late?'Review expired. Claim your test GEN now.':'Awaiting approval. Return after the review deadline to claim payment if there is no dispute.');
  if(stage==='Open'&&seller===false&&d.category&&d.brief.includes('No manual review'))el('p','Sample task · Return 48 hours after delivery and choose Claim reward.');
@@ -232,7 +308,7 @@ function splitBar(parent,d){
  el('span','Seller '+pct+'%',labels);el('span','Buyer '+(100-pct)+'%',labels);
 }
 let rows=[],tab='Marketplace',loading=false;
-const active=d=>d.stage==='Open'&&Date.now()<d.deadline*1000;
+const active=d=>automatic(d.key)?d.stage==='Open'||(d.stage==='Funded'&&Date.now()>=d.deadline*1000):!market.retired.includes(d.key)&&d.stage==='Open'&&Date.now()<d.deadline*1000;
 function draw(){
  
  $('heading').textContent=tab==='Marketplace'?'Available tasks':tab;
@@ -245,9 +321,9 @@ function draw(){
   const card=el('a','',panel);card.href='./?task=1#'+d.key;card.className='task';
   el('span',d.category==='Tweet'?'✎':'文',card).className='symbol '+d.category;
   const l=el('div','',card);
-  el('small',d.category+'  ·  '+d.days+(d.days===1?' day':' days')+' to deliver',l);
+  el('small',(automatic(d.key)?'Auto-check · ':'')+d.category+'  ·  '+d.days+(d.days===1?' day':' days')+' to deliver',l);
   el('strong',d.title,l);
-  el('span',active(d)?'Claim by '+new Date(d.deadline*1000).toLocaleDateString():d.stage==='Open'?'Expired':d.stage==='Funded'?'In progress':d.stage,l);
+  el('span',active(d)?(automatic(d.key)?'Open':'Claim by '+new Date(d.deadline*1000).toLocaleDateString()):d.stage==='Open'?'Expired':d.stage==='Funded'?'In progress':d.stage,l);
   const r=el('div','',card);el('b',gen(d.amount)+' GEN',r);
   el('small',active(d)&&user!==d.buyer?'View task →':'Details →',r);
  }
@@ -262,7 +338,9 @@ async function refresh(){
    const page=JSON.parse(await client.readContract({address:market.address,functionName:'listings',args:[cursor]}));
    found.push(...page.items);cursor=page.next;
   }while(cursor);
-  rows=found;draw();
+  const extra=await Promise.allSettled(Object.values(market.auto).map(async addr=>JSON.parse(await client.readContract({address:addr,functionName:'listings',args:[]}))));
+  rows=[...extra.flatMap(x=>x.status==='fulfilled'?x.value:[]),...found];draw();
+  if(extra.some(x=>x.status==='rejected'))notify('Some samples could not load. Refresh to retry.');
 
  }catch(e){$('tasks').textContent='StudioNet unavailable. Refresh to retry.'}
  finally{loading=false;$('refresh').disabled=false}
@@ -282,6 +360,8 @@ for(const button of document.querySelectorAll('[data-type]'))button.onclick=()=>
  f.terms.value=(tweet?['Write in English.','Include @GenLayer.','Include #GenLayer.','Use at most 280 characters.','Describe Intelligent Contracts.']:['Use Simplified Chinese.','Keep GenLayer unchanged.','Keep all numbers.','Translate every clause.']).join('\n');
  f.amount.value=tweet?'0.05':'0.10';f.days.value=tweet?1:3;
 };
+window.dispatchEvent(new Event('eip6963:requestProvider'));
+void restore();
 if(!key)refresh();
 if(key)guard(()=>open(key));
 for(const id of ['new','wallet'])$(id).disabled=false;

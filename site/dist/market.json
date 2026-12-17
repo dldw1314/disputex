@@ -5,5 +5,13 @@
   "lifecycle": {
     "state": "finalized",
     "outcome": "accepted"
-  }
+  },
+  "auto": {
+    "x": "0xcD10b1f7ACECD00A655eB5D76E6C72969CdEA80b",
+    "y": "0x361d13a13c06bc9103d3329Dd1394aD94C25666e"
+  },
+  "retired": [
+    "m-0xcc49320a24010621f88a30bd3d172d3c4218251c-bbe3bbb726504924b2698f7bf62e4e9f",
+    "m-0x7df2d5d1ed7446a1fc4ec233b26364cc57a6e073-4eda7ef2382d43a99e140973d218f1f4"
+  ]
 }

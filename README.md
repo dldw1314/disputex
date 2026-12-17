@@ -22,3 +22,11 @@ Run python test_market.py for offline policy tests. Rebuild the site after updat
 Open Find tasks, choose a listing and connect your wallet. Claim the task, then submit your text in My tasks. Approval pays the worker. For unchallenged submissions, Claim reward becomes available after 48 hours. Publishers manage their work in My listings.
 
 Serve locally with `python -m http.server 8793 --directory site/dist`. Run test_market_ui.py and test_wallet.py with Playwright and Chrome. See CONTRACT.md for settlement rules.
+
+## Auto-check samples
+
+Six public StudioNet exercises use [two](verified-network.json) [deployments](extras-network.json). X checks bind the claimed handle, post ID, post time and task code to a public post returned by X oEmbed. Only the listed tokens are checked. This is not cryptographic proof of account ownership or continuing publication. Do not claim if you do not want your wallet publicly linked to a handle. Unavailable or delayed embeds can prevent verification.
+
+Translation exercises use reference strings, ignoring whitespace and common punctuation. They do not grade arbitrary paraphrases. A successful check settles the test reward at finality. Claims expire after 24 hours and can be taken over. Closed exercises do not reopen. Other marketplace tasks retain publisher approval and dispute rules.
+
+Wallet restoration stores the chosen provider identifier and address locally and checks eth_accounts without requesting another connection. Disconnect clears the local preference. See pair-test.json for the separate two-wallet StudioNet workflow. test_verified.py uses mocked X text and transfers. test_session.py checks the initial six-open-task state with a mock wallet.
