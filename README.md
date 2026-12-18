@@ -25,7 +25,7 @@ Serve locally with `python -m http.server 8793 --directory site/dist`. Run test_
 
 ## Auto-check samples
 
-Six public StudioNet exercises use [two](verified-network.json) [deployments](extras-network.json). X checks bind the claimed handle, post ID, post time and task code to a public post returned by X oEmbed. Only the listed tokens are checked. This is not cryptographic proof of account ownership or continuing publication. Do not claim if you do not want your wallet publicly linked to a handle. Unavailable or delayed embeds can prevent verification.
+Six public StudioNet exercises use [two](verified-v2.json) [deployments](extras-v2.json). X checks bind the claimed handle, post ID, post time and task code to a public post returned by X oEmbed. Only the listed tokens are checked. This is not cryptographic proof of account ownership or continuing publication. Do not claim if you do not want your wallet publicly linked to a handle. Unavailable or delayed embeds can prevent verification.
 
 Translation exercises use reference strings, ignoring whitespace and common punctuation. They do not grade arbitrary paraphrases. A successful check settles the test reward at finality. Claims expire after 24 hours and can be taken over. Closed exercises do not reopen. Other marketplace tasks retain publisher approval and dispute rules.
 

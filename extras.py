@@ -25,7 +25,10 @@ def original(handle, ident):
         if response.status!=200 or not re.fullmatch(r"https://(?:twitter|x)[.]com/"+handle+"/status/"+ident,data["url"].lower()):
             return ""
         match=re.search(r"<p[^>]*>(.*?)</p>",data["html"],re.S)
-        return html.unescape(re.sub("<[^>]+>","",match[1])).strip()
+        # X can omit whitespace between a shortened URL and a hashtag link.
+        body=re.sub(r"<br\b[^>]*>", " ", match[1], flags=re.I)
+        body=re.sub(r"</a>\s*(?=<a\b)", " ", body, flags=re.I)
+        return " ".join(html.unescape(re.sub("<[^>]+>","",body)).split())
     except Exception:
         return ""
 

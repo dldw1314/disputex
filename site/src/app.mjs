@@ -5,10 +5,10 @@ const $=id=>document.getElementById(id);
 import config from '../dist/network.json';
 const {address}=config;
 import market from '../dist/market.json';
-const automatic=id=>/^(x-(tweet|translation)|y-[1-4])$/.test(id);
+const automatic=id=>/^v2-(x-(tweet|translation)|y-[1-4])$/.test(id);
 import writing from '../dist/writing.json';
-const onchain=id=>id.replace(/^w-/,'m-');
-const target=id=>id.startsWith('w-')?writing.address:automatic(id)?market.auto[id[0]]:id.startsWith('m-')?market.address:address;
+const onchain=id=>id.replace(/^v2-/,'').replace(/^w-/,'m-');
+const target=id=>id.startsWith('w-')?writing.address:automatic(id)?market.auto[onchain(id)[0]]:id.startsWith('m-')?market.address:address;
 const client=createClient({chain:studionet});
 const providers=new Map();
 let provider,user,busy=false,deal,key=location.hash.slice(1);
@@ -149,7 +149,7 @@ async function send(id,functionName,args,value=0n){
  notify('Estimating StudioNet fees…');
  const {distribution,feeValue,messageAllocations}=await writer.estimateTransactionFees();
  const fees={distribution,feeValue,messageAllocations};
- const call={address:target(id),functionName,args:id.startsWith('w-')&&functionName==='act'?[onchain(id),...args.slice(1)]:args,value,fees};
+ const call={address:target(id),functionName,args:functionName==='act'?[onchain(id),...args.slice(1)]:args,value,fees};
  try{await writer.simulateWriteContract(call)}
  catch(e){throw Error(automatic(id)?'Check your submission, handle, task code and public post availability. No transaction sent.':'Preview failed. Refresh the deal and check your role and test balance. No transaction sent.')}
  await assertStudioSigner(p,account);
@@ -275,7 +275,7 @@ function render(){
    if(!take&&tweet){
     el('label','Post as @'+d.handle+' · Include this exact code',box);
     el('pre',d.code,box);
-    const example=key==='x-tweet'?'Explore Intelligent Contracts with @GenLayer #GenLayer ':d.required+' ';
+    const example=onchain(key)==='x-tweet'?'Explore Intelligent Contracts with @GenLayer #GenLayer ':d.required+' ';
     el('p','Required text: '+example+d.code,box);
    }
    input=el('textarea','');
@@ -405,7 +405,10 @@ async function refresh(){
   const lists=await Promise.allSettled([pageList(market.address,'m'),pageList(writing.address,'w')]);
   const found=lists.flatMap(r=>r.status==='fulfilled'?r.value:[]);
   if(lists.some(r=>r.status==='rejected'))notify('Some listings could not load. Refresh to retry.');
-  const extra=await Promise.allSettled(Object.values(market.auto).map(async addr=>JSON.parse(await client.readContract({address:addr,functionName:'listings',args:[]}))));
+  const extra=await Promise.allSettled(Object.values(market.auto).map(async addr=>{
+   const items=JSON.parse(await client.readContract({address:addr,functionName:'listings',args:[]}));
+   return items.map(d=>({...d,key:'v2-'+d.key}));
+  }));
   rows=[...extra.flatMap(x=>x.status==='fulfilled'?x.value:[]),...found];draw();
   if(extra.some(x=>x.status==='rejected'))notify('Some samples could not load. Refresh to retry.');
 
@@ -440,6 +443,11 @@ for(const button of document.querySelectorAll('[data-type]'))button.onclick=()=>
 };
 window.dispatchEvent(new Event('eip6963:requestProvider'));
 void restore();
+if(/^(x-(tweet|translation)|y-[1-4])$/.test(key)){
+ key='';
+ history.replaceState(null,'',location.pathname);
+ notify('This sample has been retired. Choose a new task below.');
+}
 if(!key)refresh();
 if(key)guard(()=>open(key));
 for(const id of ['new','wallet'])$(id).disabled=false;

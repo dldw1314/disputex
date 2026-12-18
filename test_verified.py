@@ -15,7 +15,14 @@ def rejects(fn,*args):
     raise AssertionError(args)
 for name in ['verified','extras']:
     env=dict(gl=gl,Address=str,u256=int,TreeMap=dict)
-    exec(Path(name+'.py').read_text().split('from genlayer.storage import TreeMap')[1],env)
+    exec(Path(name+'.py').read_text(encoding='utf-8').split('from genlayer.storage import TreeMap')[1],env)
+    def parse(body):
+        data=dict(url='https://x.com/testuser/status/123',html='<p>'+body+'</p>')
+        gl.nondet=N(web=N(get=lambda url:N(status=200,body=json.dumps(data).encode())))
+        return env['original']('testuser','123')
+    assert parse('<a>url</a><a>#GenLayer</a><br><br>DX123')=='url #GenLayer DX123'
+    assert parse('Intelligent<BR />Contracts<br/>Test&amp;Co')=='Intelligent Contracts Test&Co'
+    assert parse('prefix<a>#GenLayer</a>DX123')=='prefix#GenLayerDX123'
     env['now']=lambda:1797505000
     msg.sender_address=owner
     obj=env['VerifiedTasks']()
